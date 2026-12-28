@@ -1,12 +1,14 @@
 $ErrorActionPreference='Stop'
+Add-Type -AssemblyName System.IO.Compression
 Add-Type -AssemblyName System.IO.Compression.FileSystem
 $root = Join-Path ([IO.Path]::GetTempPath()) ('research-word-test-'+[guid]::NewGuid().ToString('N'))
 New-Item -ItemType Directory -Path $root | Out-Null
 $script = Join-Path (Split-Path $PSScriptRoot -Parent) 'skills/research-revision/scripts/word-snapshot.ps1'
 function MakeDoc([string]$file,[string]$number,[bool]$split,[bool]$comment) {
     $stream=[IO.File]::Create($file)
-    $archive=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create)
+    $archive=$null
     try {
+        $archive=[IO.Compression.ZipArchive]::new($stream,[IO.Compression.ZipArchiveMode]::Create)
         $runs=if($split){"<w:r><w:rPr><w:b/></w:rPr><w:t>Length: </w:t></w:r><w:r><w:t>$number mm</w:t></w:r>"}else{"<w:r><w:t>Length: $number mm</w:t></w:r>"}
         $marker=if($comment){'<w:commentRangeStart w:id="0"/>'}else{''}
         $doc='<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body><w:p>'+$marker+$runs+'</w:p></w:body></w:document>'
@@ -18,7 +20,7 @@ function MakeDoc([string]$file,[string]$number,[bool]$split,[bool]$comment) {
             $writer=[IO.StreamWriter]::new($entry.Open())
             try{$writer.Write('<w:comments xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:comment w:id="0" w:author="Synthetic"><w:p><w:r><w:t>Verify measurement</w:t></w:r></w:p></w:comment></w:comments>')}finally{$writer.Dispose()}
         }
-    }finally{$archive.Dispose();$stream.Dispose()}
+    }finally{try{if($archive){$archive.Dispose()}}finally{$stream.Dispose()}}
 }
 try {
     $original=Join-Path $root 'original.docx'; $format=Join-Path $root 'format.docx'; $bad=Join-Path $root 'bad.docx'
