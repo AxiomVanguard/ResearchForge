@@ -113,6 +113,15 @@ try{
     d.claims[1].status='supported';assert(cli(['write','packet',write('false-support.json',d)],1).findings.some(x=>x.issue==='assumption-or-unknown-treated-as-supported'));
     d.sections[0].claimIds=['c1','absent'];assert(cli(['write','packet',write('unknown-id.json',d)],1).findings.some(x=>x.issue==='unknown-claim'));
   });
+  test('HTML dashboard is offline, evidence-aware and safely escapes supplied data',()=>{
+    const p=cli(['mode','plan',write('escaped-task.json',{...task,goal:'<script>bad()</script> & research'})]);
+    const state={planId:p.planId,steps:[done(p.steps[0])],acceptance:[]};
+    const html=cp.spawnSync(process.execPath,[path.join(root,'toolbox.js'),'mode','report',write('escaped-plan.json',p),write('escaped-state.json',state)],{encoding:'utf8'});
+    assert.strictEqual(html.status,0,html.stderr);
+    assert(html.stdout.includes('&lt;script&gt;bad()&lt;/script&gt;')&&!html.stdout.includes('<script>')&&html.stdout.includes('default-src')&&html.stdout.includes('not independently verified'));
+    assert(html.stdout.includes('Next action')&&html.stdout.includes('Recorded verified steps')&&html.stdout.includes('Research checkpoint'));
+    assert(!html.stdout.includes('http://')&&!html.stdout.includes('https://'));
+  });
   test('synthetic fresh-process handoff preserves unresolved claim and original source',()=>{
     const d=cli([],0,path.join(root,'examples','mode','demo.js'));assert.strictEqual(d.passed,13);assert(d.results.some(x=>x.step==='propagate upstream invalidation'));
   });

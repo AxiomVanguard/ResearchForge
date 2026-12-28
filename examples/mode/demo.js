@@ -51,6 +51,10 @@ try {
   const invalid={...done,invalidated:[{id:'scope',reason:'Hypothetical authoritative source revision'}]};save('checkpoint-invalidated.json',invalid);
   const recheck=run('propagate upstream invalidation',1,['mode','assess',p('plan.json'),p('checkpoint-invalidated.json')],'invalidation.json');
   assert.deepStrictEqual(recheck.stale,['scope','trace','check','review']);assert.strictEqual(recheck.ready[0].id,'scope');assert(!recheck.complete);
+  for(const [state,output] of [['checkpoint-before.json','dashboard-before.html'],['checkpoint-after.json','dashboard-after.html']]){
+    const x=cp.spawnSync(process.execPath,[cli,'mode','report',p('plan.json'),p(state)],{encoding:'utf8'});
+    assert.strictEqual(x.status,0,x.stderr);assert(x.stdout.includes('Research checkpoint'));save(output,x.stdout);
+  }
   console.log(JSON.stringify({synthetic:true,passed:results.length,results,outputDirectory:temp?null:dir,note:'Deterministic checkpoint/route simulation, not an A/B benchmark or proof of AI behavior.'},null,2));
 }catch(e){console.error(e.message);process.exitCode=2;}
 finally{if(temp&&dir){for(const f of fs.readdirSync(dir))fs.unlinkSync(path.join(dir,f));fs.rmdirSync(dir);}}

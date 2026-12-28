@@ -11,8 +11,9 @@
     "researchforge": "toolbox.js"
   },
   "scripts": {
-    "test": "node tests/run.js && node tests/toolbox-test.js && node tests/mode-test.js",
+    "test": "node tests/run.js && node tests/toolbox-test.js && node tests/mode-test.js && node docs/generate-visuals.js --check",
     "demo": "node toolbox.js demo",
-    "demo:mode": "node examples/mode/demo.js"
+    "demo:mode": "node examples/mode/demo.js",
+    "docs:visuals": "node docs/generate-visuals.js"
   }
 }

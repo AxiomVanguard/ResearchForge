@@ -1,0 +1,17 @@
+# Changelog
+
+## v0.3.0 — Research Mode
+
+- Adds Research Mode, Research Design and Research Write to the original ten independent skills.
+- Provides 12 research playbooks with 60 dependency-tracked steps and 12 operating principles, with explicit evidence checks and user acceptance criteria.
+- Adds resumable checkpoints, selective downstream invalidation, and a self-contained offline HTML report. The report reflects declared verification state; it is not independent validation.
+- Generates experimental condition matrices and audits recorded run coverage, as well as writing packets that keep unsupported claims out of draft-ready material.
+- Introduces an interrupted-work synthetic demonstration, reproducible diagrams from its actual output, and bilingual documentation with accurate version/test/license badges.
+- Preserves all v0.2 commands and the stable v0.2 release. Existing users can install the three new skills without overwriting older ones.
+
+## v0.2.0 — Local research toolbox
+
+- Expands the six original research skills to ten with local literature, CSV data validation, descriptive analysis/figures, and reproducibility tools.
+- Adds a single command-line launcher and an 18-step synthetic integrated example.
+- Windows/Linux CI validates deterministic helpers and includes an optional Windows DOCX snapshot test.
+- Publishes a tagged source archive containing only general-purpose code, documentation and fabricated test examples.

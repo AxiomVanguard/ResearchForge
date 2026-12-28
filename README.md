@@ -1,8 +1,12 @@
 # ResearchForge
 
+[![Release](https://img.shields.io/github/v/release/AxiomVanguard/ResearchForge?color=176B87&label=release)](https://github.com/AxiomVanguard/ResearchForge/releases/latest) [![CI](https://github.com/AxiomVanguard/ResearchForge/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/AxiomVanguard/ResearchForge/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/skills-13-237f7c)](skills/) [![Playbooks](https://img.shields.io/badge/playbooks-12-375e97)](skills/research-mode/references/routing.md) [![Node](https://img.shields.io/badge/Node.js-14%2B-397a3b)](package.json) [![License](https://img.shields.io/badge/license-MIT-7f64a5)](LICENSE)
+
+![ResearchForge architecture: research mode and five modules](docs/assets/researchforge.svg)
+
 **From research question to reproducible result.** A local-first toolbox of thirteen independent Agent Skills and executable checks for Codex, built for day-to-day research rather than one field or application.
 
-[中文说明](README.zh-CN.md) · [Walkthrough](examples/toolbox/README.md) · [Validation](tests/README.md) · MIT License
+[中文说明](README.zh-CN.md) · [Walkthrough](examples/toolbox/README.md) · [Validation](tests/README.md) · [Changelog](CHANGELOG.md) · MIT License
 
 ### Research Mode + five research modules
 
@@ -35,7 +39,9 @@ node toolbox.js mode list
 node examples/mode/demo.js mode-output
 ~~~
 
-The synthetic [interruption recovery demo](examples/mode/README.md) exercises the plan/checkpoint, corrects only a stale report value, preserves an unresolved conversion note and detects downstream invalidation. It also demonstrates experimental design matrix coverage and writing-packet claim holds. This is a deterministic process simulation, not an AI behavior benchmark.
+![Actual synthetic CLI recovery result](docs/assets/mode-demo.svg)
+
+The synthetic [interruption recovery demo](examples/mode/README.md) exercises the plan/checkpoint, corrects only a stale report value, preserves an unresolved conversion note and detects downstream invalidation. It also demonstrates experimental design matrix coverage and writing-packet claim holds. This is a deterministic process simulation, not an AI behavior benchmark. Open the generated **dashboard-before.html** and **dashboard-after.html** for interactive, offline checkpoint reports. You can render your own authorized local checkpoint with `node toolbox.js mode report plan.json checkpoint.json > checkpoint.html`. Its evidence locations are local; do not upload private reports.
 
 ## Try the toolbox in one minute
 

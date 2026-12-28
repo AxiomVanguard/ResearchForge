@@ -15,3 +15,5 @@ Run `npm test` or `node tests/toolbox-test.js`. The added suite covers standalon
 ## Research Mode (v0.3)
 
 Run `node tests/mode-test.js` or `npm test`. The suite exercises all 12 routes and 60 planned steps, missing-skill fallback, plan identity, dependency/evidence gates, blockers, acceptance checks, selective invalidation, factorial/OAT condition coverage, protected writing claim packets, and the separate 13-step interrupted-work example. As with other tests, this verifies the deterministic helpers rather than model behavior.
+
+The offline checkpoint HTML renderer is tested for escaping untrusted input, local-only content and evidence-aware status. `node docs/generate-visuals.js --check` re-runs the synthetic mode demonstration and checks that both documentation graphics match the real output. It does not write tracked files.

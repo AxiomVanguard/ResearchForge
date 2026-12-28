@@ -116,6 +116,7 @@ try{
   if(op==='list'&&args.length===0)out({catalogVersion:catalog.version,workflows:[...book.values()].map(w=>({id:w.id,title:w.title,purpose:w.purpose,steps:w.steps.length}))});
   else if(op==='plan'&&args.length===1)out(makePlan(read(args[0])));
   else if(op==='assess'&&args.length===2){const report=assess(read(args[0]),read(args[1]));out(report);process.exitCode=report.complete?0:1;}
+  else if(op==='report'&&args.length===2){const p=read(args[0]),s=read(args[1]);console.log(require('./report.js').renderReport(assess(p,s),p,s));}
   else if(op==='invalidate'&&args.length===3)out(invalidate(read(args[0]),read(args[1]),read(args[2])));
-  else throw Error('usage: mode list | mode plan TASK | mode assess PLAN CHECKPOINT | mode invalidate PLAN CHECKPOINT CHANGES');
+  else throw Error('usage: mode list | mode plan TASK | mode assess PLAN CHECKPOINT | mode invalidate PLAN CHECKPOINT CHANGES | mode report PLAN CHECKPOINT');
 }catch(e){console.error('Invalid input: '+e.message);process.exitCode=2;}

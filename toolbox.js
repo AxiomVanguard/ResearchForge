@@ -2,7 +2,7 @@
 'use strict';
 const path=require('path'),cp=require('child_process');
 const tools={
-  mode:['research-mode','mode','list | plan TASK | assess PLAN CHECKPOINT | invalidate PLAN CHECKPOINT CHANGES'],
+  mode:['research-mode','mode','list | plan TASK | assess PLAN CHECKPOINT | invalidate PLAN CHECKPOINT CHANGES | report PLAN CHECKPOINT'],
   design:['research-design','design','matrix SPEC | audit SPEC RUNS'],
   write:['research-write','write','packet CLAIM_PACKET'],
   context:['research-context','inventory','snapshot ROOT ALLOWLIST | diff OLD NEW'],

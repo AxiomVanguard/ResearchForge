@@ -1,8 +1,12 @@
 # ResearchForge｜科研工具箱
 
+[![Release](https://img.shields.io/github/v/release/AxiomVanguard/ResearchForge?color=176B87&label=release)](https://github.com/AxiomVanguard/ResearchForge/releases/latest) [![CI](https://github.com/AxiomVanguard/ResearchForge/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/AxiomVanguard/ResearchForge/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/skills-13-237f7c)](skills/) [![Playbooks](https://img.shields.io/badge/playbooks-12-375e97)](skills/research-mode/references/routing.md) [![Node](https://img.shields.io/badge/Node.js-14%2B-397a3b)](package.json) [![License](https://img.shields.io/badge/license-MIT-7f64a5)](LICENSE)
+
+![科研总控架构：五大模块](docs/assets/researchforge.svg)
+
 **从研究问题到可复现结果。** 一套面向 Codex 的本地优先科研工具箱，包含十三个可独立调用的 Skill 和对应的可执行工具，不局限于某个学科，也不要求每次加载全部技能。
 
-[English](README.md) · [完整案例](examples/toolbox/README.md) · [测试说明](tests/README.md)
+[English](README.md) · [完整案例](examples/toolbox/README.md) · [测试说明](tests/README.md) · [版本记录](CHANGELOG.md)
 
 | 模块 | 技能 | 实际用途 |
 |---|---|---|
@@ -31,7 +35,9 @@ node toolbox.js mode list
 node examples/mode/demo.js mode-output
 ~~~
 
-[断点恢复合成案例](examples/mode/README.md)：用最新导出修正旧报告中的一个值，保留未核实的单位换算说明和原始文件；同时演示缺少实验工况和写作证据的检查。该流程模拟不代表 AI 实际节省时间的效果。
+![合成案例实际执行结果](docs/assets/mode-demo.svg)
+
+[断点恢复合成案例](examples/mode/README.md)：用最新导出修正旧报告中的一个值，保留未核实的单位换算说明和原始文件；同时演示缺少实验工况和写作证据的检查。该流程模拟不代表 AI 实际节省时间的效果。运行案例后可直接打开 dashboard-before.html 和 dashboard-after.html，查看本地交互式检查报告。自己的计划和检查点也可用 mode report 生成 HTML；包含真实科研信息的报告只保留在本地，不自动上传。
 
 ## 先体验，不必安装 Skill
 
