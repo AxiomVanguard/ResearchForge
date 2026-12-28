@@ -1,0 +1,845 @@
+{
+  "version": 1,
+  "workflows": [
+    {
+      "id": "question-selection",
+      "title": "Research question and feasibility",
+      "purpose": "Identify a tractable, evidenced research question without reviving rejected ideas.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Recover current objective, prior decisions and constraints.",
+          "artifact": "Current-scope register",
+          "checks": [
+            "current-scope",
+            "prior-decision-boundaries"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "evidence",
+          "skill": "research-literature",
+          "action": "Search for real problems and relevant prior studies; record access and gaps.",
+          "artifact": "Search log and evidence shortlist",
+          "checks": [
+            "search-log",
+            "source-access"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "screen",
+          "skill": "research-filter",
+          "action": "Evaluate alternatives against explicit hard gates before ranking.",
+          "artifact": "Screening register",
+          "checks": [
+            "hard-gates",
+            "evidence-per-decision"
+          ],
+          "dependsOn": [
+            "evidence"
+          ]
+        },
+        {
+          "id": "design",
+          "skill": "research-design",
+          "action": "Specify the minimum decisive test for the eligible route.",
+          "artifact": "Study design and failure criterion",
+          "checks": [
+            "testable-question",
+            "feasible-validation"
+          ],
+          "dependsOn": [
+            "screen"
+          ]
+        },
+        {
+          "id": "review",
+          "skill": "research-review",
+          "action": "Check whether the question, method and proposed validation form a coherent study.",
+          "artifact": "Decision and unresolved risks",
+          "checks": [
+            "question-method-fit",
+            "remaining-unknowns"
+          ],
+          "dependsOn": [
+            "design"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "literature-review",
+      "title": "Literature review and synthesis",
+      "purpose": "Construct a traceable corpus and synthesis, without fabricating sources or claiming exhaustive coverage.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Define question, time range, inclusion rules and requested output.",
+          "artifact": "Review protocol",
+          "checks": [
+            "inclusion-rules",
+            "search-scope"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "catalog",
+          "skill": "research-literature",
+          "action": "Search authorized sources and reconcile metadata/citation keys; deduplicate with review.",
+          "artifact": "Bibliography and screening log",
+          "checks": [
+            "query-log",
+            "duplicate-disposition"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "trace",
+          "skill": "evidence-trace",
+          "action": "Extract study methods, populations/conditions and relevant passages.",
+          "artifact": "Claim-source matrix",
+          "checks": [
+            "source-locators",
+            "applicability"
+          ],
+          "dependsOn": [
+            "catalog"
+          ]
+        },
+        {
+          "id": "synthesize",
+          "skill": "research-write",
+          "action": "Synthesize agreements, disagreements and genuine gaps, separating uncertainty.",
+          "artifact": "Structured review draft",
+          "checks": [
+            "supported-claims",
+            "unresolved-access"
+          ],
+          "dependsOn": [
+            "trace"
+          ]
+        },
+        {
+          "id": "review",
+          "skill": "research-review",
+          "action": "Review whether conclusions follow from available sources.",
+          "artifact": "Review findings",
+          "checks": [
+            "evidence-coverage",
+            "claim-boundaries"
+          ],
+          "dependsOn": [
+            "synthesize"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "parameter-sourcing",
+      "title": "Parameter and assumption provenance",
+      "purpose": "Produce an input-parameter table with sources, derivations and explicit assumptions.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Identify current model version, variables and conditions.",
+          "artifact": "Input specification",
+          "checks": [
+            "active-version",
+            "unit-and-condition-definitions"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "sources",
+          "skill": "research-literature",
+          "action": "Find primary source records and applicable test conditions.",
+          "artifact": "Source shortlist",
+          "checks": [
+            "source-access",
+            "condition-match"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "trace",
+          "skill": "evidence-trace",
+          "action": "Record the original passage, value, unit, conversion or derivation for every material parameter.",
+          "artifact": "Parameter provenance table",
+          "checks": [
+            "source-locators",
+            "observed-vs-derived-vs-assumed"
+          ],
+          "dependsOn": [
+            "sources"
+          ]
+        },
+        {
+          "id": "check",
+          "skill": "research-check",
+          "action": "Reconcile the parameter table with the actual input artifact.",
+          "artifact": "Reconciliation report",
+          "checks": [
+            "same-key-unit-check",
+            "unresolved-inputs"
+          ],
+          "dependsOn": [
+            "trace"
+          ]
+        },
+        {
+          "id": "review",
+          "skill": "research-review",
+          "action": "Separate usable parameter values from those requiring independent validation.",
+          "artifact": "Acceptance register",
+          "checks": [
+            "applicability-review",
+            "unknowns-not-promoted"
+          ],
+          "dependsOn": [
+            "check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "experiment-design",
+      "title": "Experiment or simulation design",
+      "purpose": "Plan controllable factors, baseline, independent units, repetitions and validation.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Define primary question, measurable outcome, constraints and acceptance criteria.",
+          "artifact": "Design brief",
+          "checks": [
+            "primary-outcome",
+            "constraints"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "evidence",
+          "skill": "evidence-trace",
+          "action": "Document rationale for factor levels, control and anticipated measurement limitations.",
+          "artifact": "Design rationale",
+          "checks": [
+            "factor-level-basis",
+            "measurement-basis"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "design",
+          "skill": "research-design",
+          "action": "Build a condition/run matrix; distinguish replicates, repeated measurements and blocks.",
+          "artifact": "Design matrix",
+          "checks": [
+            "baseline-present",
+            "replicate-and-condition-coverage"
+          ],
+          "dependsOn": [
+            "evidence"
+          ]
+        },
+        {
+          "id": "review",
+          "skill": "research-review",
+          "action": "Review confounding, feasibility, power justification and failure criteria; do not invent a sample size.",
+          "artifact": "Design review",
+          "checks": [
+            "bias-and-confounding",
+            "validation-and-stopping"
+          ],
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "capture",
+          "skill": "research-reproduce",
+          "action": "Record agreed design/config and selected artifacts without executing external experiments.",
+          "artifact": "Plan manifest",
+          "checks": [
+            "declared-inputs",
+            "run-metadata"
+          ],
+          "dependsOn": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "data-validation",
+      "title": "Prepare research data",
+      "purpose": "Validate recorded measurements or simulation exports without silently changing raw data.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Identify authoritative raw file, schema and observation unit.",
+          "artifact": "Data intake register",
+          "checks": [
+            "raw-baseline",
+            "schema-and-units"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "profile",
+          "skill": "research-data",
+          "action": "Check headers, missingness, keys, bounds and data types; prepare a separate derived file only if valid.",
+          "artifact": "Data profile and derived output",
+          "checks": [
+            "schema-check",
+            "raw-preserved"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "check",
+          "skill": "research-check",
+          "action": "Verify equivalent IDs and quantities against independent source/export where available.",
+          "artifact": "Reconciliation report",
+          "checks": [
+            "same-key-comparison",
+            "missing-extra-disposition"
+          ],
+          "dependsOn": [
+            "profile"
+          ]
+        },
+        {
+          "id": "manifest",
+          "skill": "research-reproduce",
+          "action": "Capture selected raw, schema, code and derived files.",
+          "artifact": "Artifact manifest",
+          "checks": [
+            "file-hashes",
+            "transformation-record"
+          ],
+          "dependsOn": [
+            "check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "analysis-and-figure",
+      "title": "Analyze data and build figures",
+      "purpose": "Analyze data with methods matching design and verify figures against results.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Confirm question, comparison, observation unit, grouping and analysis assumptions.",
+          "artifact": "Analysis brief",
+          "checks": [
+            "comparison-definition",
+            "method-constraints"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "data",
+          "skill": "research-data",
+          "action": "Validate the data and document exclusions/missing values.",
+          "artifact": "Validated dataset",
+          "checks": [
+            "schema-check",
+            "missing-data-policy"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "analysis",
+          "skill": "research-analysis",
+          "action": "Compute appropriate statistics or local sensitivity; use validated specialist methods when needed.",
+          "artifact": "Analysis outputs",
+          "checks": [
+            "method-and-assumptions",
+            "sample-counts-and-units"
+          ],
+          "dependsOn": [
+            "data"
+          ]
+        },
+        {
+          "id": "figure",
+          "skill": "research-analysis",
+          "action": "Produce labeled figures from the actual analyzed dataset and visually inspect them.",
+          "artifact": "Figure files and mapping",
+          "checks": [
+            "figure-source-link",
+            "render-and-label-check"
+          ],
+          "dependsOn": [
+            "analysis"
+          ]
+        },
+        {
+          "id": "check",
+          "skill": "research-check",
+          "action": "Reconcile reported numbers, plotted data and units against analysis outputs.",
+          "artifact": "Consistency report",
+          "checks": [
+            "same-key-unit-check",
+            "discrepancies-resolved"
+          ],
+          "dependsOn": [
+            "figure"
+          ]
+        },
+        {
+          "id": "manifest",
+          "skill": "research-reproduce",
+          "action": "Capture inputs, method/config, code and outputs.",
+          "artifact": "Reproducibility manifest",
+          "checks": [
+            "file-hashes",
+            "command-and-environment"
+          ],
+          "dependsOn": [
+            "check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "model-validation",
+      "title": "Validate a model or method",
+      "purpose": "Compare model predictions with independent evidence under matched conditions.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Identify model revision, independent benchmark, metrics and acceptable error.",
+          "artifact": "Validation contract",
+          "checks": [
+            "baseline-version",
+            "acceptance-metric"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "design",
+          "skill": "research-design",
+          "action": "Separate calibration from validation and design matched cases, sensitivity and convergence checks if relevant.",
+          "artifact": "Validation matrix",
+          "checks": [
+            "independent-validation",
+            "condition-equivalence"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "data",
+          "skill": "research-data",
+          "action": "Validate benchmark and prediction datasets, case IDs and units.",
+          "artifact": "Paired data",
+          "checks": [
+            "valid-case-keys",
+            "units-and-coverage"
+          ],
+          "dependsOn": [
+            "design"
+          ]
+        },
+        {
+          "id": "analysis",
+          "skill": "research-analysis",
+          "action": "Calculate justified agreement/error metrics and residuals without tuning the independent validation set.",
+          "artifact": "Validation outputs",
+          "checks": [
+            "metric-definition",
+            "failure-cases"
+          ],
+          "dependsOn": [
+            "data"
+          ]
+        },
+        {
+          "id": "check",
+          "skill": "research-check",
+          "action": "Check paired cases and published values against validation outputs.",
+          "artifact": "Discrepancy report",
+          "checks": [
+            "paired-record-check",
+            "tolerance-justification"
+          ],
+          "dependsOn": [
+            "analysis"
+          ]
+        },
+        {
+          "id": "review",
+          "skill": "research-review",
+          "action": "Review model range, assumptions and unsupported claims.",
+          "artifact": "Validation conclusion",
+          "checks": [
+            "validation-boundary",
+            "remaining-limitations"
+          ],
+          "dependsOn": [
+            "check"
+          ]
+        },
+        {
+          "id": "manifest",
+          "skill": "research-reproduce",
+          "action": "Record actual inputs, configuration and results for reuse.",
+          "artifact": "Run manifest",
+          "checks": [
+            "file-hashes",
+            "execution-status"
+          ],
+          "dependsOn": [
+            "review"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "manuscript",
+      "title": "Draft a research manuscript or chapter",
+      "purpose": "Build a clear, evidence-backed argument from existing work.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Confirm target section, intended contribution and latest canonical artifacts.",
+          "artifact": "Writing brief",
+          "checks": [
+            "current-evidence",
+            "target-and-scope"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "trace",
+          "skill": "evidence-trace",
+          "action": "Map material claims and parameter values to actual sources; flag unknowns.",
+          "artifact": "Claim register",
+          "checks": [
+            "source-locators",
+            "claim-status"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "write",
+          "skill": "research-write",
+          "action": "Construct a contribution-led outline and draft only supported claims at warranted strength.",
+          "artifact": "Draft manuscript",
+          "checks": [
+            "claim-coverage",
+            "uncertainty-preserved"
+          ],
+          "dependsOn": [
+            "trace"
+          ]
+        },
+        {
+          "id": "check",
+          "skill": "research-check",
+          "action": "Verify figures, numbers, units, citations and table entries against underlying records.",
+          "artifact": "Consistency findings",
+          "checks": [
+            "same-key-unit-check",
+            "citation-resolution"
+          ],
+          "dependsOn": [
+            "write"
+          ]
+        },
+        {
+          "id": "review",
+          "skill": "research-review",
+          "action": "Assess logical flow, method-evidence fit and validation boundaries.",
+          "artifact": "Reviewed draft",
+          "checks": [
+            "logic-review",
+            "no-unsupported-conclusion"
+          ],
+          "dependsOn": [
+            "check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "revision",
+      "title": "Apply feedback and protect content",
+      "purpose": "Revise the exact requested feedback without altering protected values or old accepted decisions.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Read the current document, current feedback and approved changes; distinguish obsolete comments.",
+          "artifact": "Revision contract",
+          "checks": [
+            "latest-feedback",
+            "protected-scope"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "baseline",
+          "skill": "research-revision",
+          "action": "Snapshot relevant protected content, numbers, formulae and comments before editing.",
+          "artifact": "Before inventory",
+          "checks": [
+            "baseline-captured",
+            "feedback-index"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "revise",
+          "skill": "research-write",
+          "action": "Apply requested content changes in a working copy; preserve unrelated text and evidence.",
+          "artifact": "Edited draft",
+          "checks": [
+            "feedback-addressed",
+            "unrelated-content-preserved"
+          ],
+          "dependsOn": [
+            "baseline"
+          ]
+        },
+        {
+          "id": "audit",
+          "skill": "research-revision",
+          "action": "Compare actual before/after protected items and verify the final rendered document where applicable.",
+          "artifact": "Revision audit",
+          "checks": [
+            "protected-items-check",
+            "deliverable-inspection"
+          ],
+          "dependsOn": [
+            "revise"
+          ]
+        },
+        {
+          "id": "check",
+          "skill": "research-check",
+          "action": "Reconcile changed numbers/figures against authoritative records.",
+          "artifact": "Final consistency report",
+          "checks": [
+            "changed-values-verified",
+            "remaining-issues"
+          ],
+          "dependsOn": [
+            "audit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "results-audit",
+      "title": "Audit a research deliverable",
+      "purpose": "Find stale or unsupported results without overwriting source evidence.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "Identify canonical source outputs and requested deliverables.",
+          "artifact": "Artifact map",
+          "checks": [
+            "active-baseline",
+            "coverage-scope"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "trace",
+          "skill": "evidence-trace",
+          "action": "Check source locators and conditions for material claims.",
+          "artifact": "Provenance findings",
+          "checks": [
+            "claim-source-check",
+            "applicability"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "check",
+          "skill": "research-check",
+          "action": "Compare equivalent case IDs, values, units and tolerances.",
+          "artifact": "Discrepancy list",
+          "checks": [
+            "same-key-unit-check",
+            "missing-extra-disposition"
+          ],
+          "dependsOn": [
+            "trace"
+          ]
+        },
+        {
+          "id": "review",
+          "skill": "research-review",
+          "action": "Distinguish transcription/stale artifacts from scientific discrepancies and identify scope limits.",
+          "artifact": "Audit conclusion",
+          "checks": [
+            "root-cause-disposition",
+            "unresolved-issues"
+          ],
+          "dependsOn": [
+            "check"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "resume",
+      "title": "Resume interrupted research",
+      "purpose": "Recover current constraints and verified progress, then resume only unfinished or invalidated work.",
+      "steps": [
+        {
+          "id": "context",
+          "skill": "research-context",
+          "action": "Locate the latest handoff and compare allowlisted source revisions; reject superseded files.",
+          "artifact": "Current-state and change report",
+          "checks": [
+            "latest-handoff",
+            "source-version-check"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "reconcile",
+          "skill": "research-check",
+          "action": "Revalidate impacted values and identify work to preserve versus redo.",
+          "artifact": "Impact register",
+          "checks": [
+            "authoritative-baseline",
+            "changed-dependency-list"
+          ],
+          "dependsOn": [
+            "context"
+          ]
+        },
+        {
+          "id": "resume",
+          "skill": "research-mode",
+          "action": "Resume the original task's pending/invalidated steps, using the corresponding playbook; do not recursively route resume.",
+          "artifact": "Updated task checkpoint",
+          "checks": [
+            "remaining-steps-addressed",
+            "protected-decisions"
+          ],
+          "dependsOn": [
+            "reconcile"
+          ]
+        },
+        {
+          "id": "verify",
+          "skill": "research-review",
+          "action": "Verify the original acceptance criteria and unresolved blockers.",
+          "artifact": "Resumption report",
+          "checks": [
+            "original-goal-check",
+            "unresolved-blockers"
+          ],
+          "dependsOn": [
+            "resume"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "reproducibility",
+      "title": "Reproduction and handoff",
+      "purpose": "Package authorized inputs and traceable run records; distinguish byte identity from scientific reproducibility.",
+      "steps": [
+        {
+          "id": "scope",
+          "skill": "research-context",
+          "action": "List run purpose, requested active inputs and access boundaries.",
+          "artifact": "Run inventory",
+          "checks": [
+            "allowlist-scope",
+            "private-data-boundary"
+          ],
+          "dependsOn": []
+        },
+        {
+          "id": "capture",
+          "skill": "research-reproduce",
+          "action": "Capture declared run command, environment and input/code/config/output hashes.",
+          "artifact": "Run manifest",
+          "checks": [
+            "complete-allowlist",
+            "declared-vs-observed"
+          ],
+          "dependsOn": [
+            "scope"
+          ]
+        },
+        {
+          "id": "verify",
+          "skill": "research-reproduce",
+          "action": "Verify baseline file hashes; if rerun authorized, execute in isolated output directory and record actual status.",
+          "artifact": "Verification report",
+          "checks": [
+            "hash-comparison",
+            "execution-status"
+          ],
+          "dependsOn": [
+            "capture"
+          ]
+        },
+        {
+          "id": "check",
+          "skill": "research-check",
+          "action": "Compare expected and actual results with justified numerical tolerances where appropriate.",
+          "artifact": "Result comparison",
+          "checks": [
+            "same-case-tolerance",
+            "deviation-disposition"
+          ],
+          "dependsOn": [
+            "verify"
+          ]
+        },
+        {
+          "id": "handoff",
+          "skill": "research-context",
+          "action": "Record verified artifacts, unresolved conditions and exact next action.",
+          "artifact": "Handoff",
+          "checks": [
+            "evidence-locations",
+            "next-action"
+          ],
+          "dependsOn": [
+            "check"
+          ]
+        }
+      ]
+    }
+  ]
+}

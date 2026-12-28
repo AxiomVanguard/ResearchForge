@@ -2,6 +2,9 @@
 'use strict';
 const path=require('path'),cp=require('child_process');
 const tools={
+  mode:['research-mode','mode','list | plan TASK | assess PLAN CHECKPOINT | invalidate PLAN CHECKPOINT CHANGES'],
+  design:['research-design','design','matrix SPEC | audit SPEC RUNS'],
+  write:['research-write','write','packet CLAIM_PACKET'],
   context:['research-context','inventory','snapshot ROOT ALLOWLIST | diff OLD NEW'],
   filter:['research-filter','screen','REGISTER'],
   literature:['research-literature','literature','audit BIB [CITATIONS] | search BIB QUERY'],

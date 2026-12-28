@@ -11,3 +11,7 @@ No test measures agent decision quality or time savings. A useful next evaluatio
 ## Toolbox (v0.2)
 
 Run `npm test` or `node tests/toolbox-test.js`. The added suite covers standalone skill metadata, local reference search/citation reconciliation and conflicting DOI, quoted CSV/CRLF/BOM and explicit typing, missing/range/duplicate/ragged record detection, grouped sample statistics, local sensitivity with zero-baseline handling, escaped SVG labels, and hash manifest missing/changed/traversal cases. The synthetic 18-step integrated demo executes all ten tools through the public launcher. This validates deterministic tools, not model behavior.
+
+## Research Mode (v0.3)
+
+Run `node tests/mode-test.js` or `npm test`. The suite exercises all 12 routes and 60 planned steps, missing-skill fallback, plan identity, dependency/evidence gates, blockers, acceptance checks, selective invalidation, factorial/OAT condition coverage, protected writing claim packets, and the separate 13-step interrupted-work example. As with other tests, this verifies the deterministic helpers rather than model behavior.

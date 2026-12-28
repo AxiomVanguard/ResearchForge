@@ -1,0 +1,36 @@
+{
+  "goal": "Draft a synthetic results paragraph",
+  "audience": "Research reader",
+  "sections": [
+    {
+      "id": "results",
+      "heading": "Results",
+      "purpose": "Report the known fictional value",
+      "claimIds": [
+        "c1",
+        "c2"
+      ]
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "statement": "The synthetic current export reports 30 units.",
+      "type": "observed",
+      "status": "supported",
+      "sources": [
+        {
+          "locator": "current.csv#sample-a",
+          "role": "synthetic current export"
+        }
+      ]
+    },
+    {
+      "id": "c2",
+      "statement": "A conversion to the alternate unit is available.",
+      "type": "unknown",
+      "status": "unverified",
+      "sources": []
+    }
+  ]
+}

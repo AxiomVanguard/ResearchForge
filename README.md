@@ -1,13 +1,16 @@
 # ResearchForge
 
-**From research question to reproducible result.** A local-first toolbox of ten independent Agent Skills and executable checks for Codex, built for day-to-day research rather than one field or application.
+**From research question to reproducible result.** A local-first toolbox of thirteen independent Agent Skills and executable checks for Codex, built for day-to-day research rather than one field or application.
 
 [中文说明](README.zh-CN.md) · [Walkthrough](examples/toolbox/README.md) · [Validation](tests/README.md) · MIT License
 
-### Five research modules, ten practical tools
+### Research Mode + five research modules
 
 | Module | Skill | Executable command / output |
 |---|---|---|
+| Coordination | [Research Mode](skills/research-mode/SKILL.md) | `mode` — route the task, plan gates, resume and invalidate affected work |
+| Research planning | [Research Design](skills/research-design/SKILL.md) | `design` — controlled condition matrix and recorded-run coverage audit |
+| Writing & QA | [Research Write](skills/research-write/SKILL.md) | `write` — claim-to-section writing packet and unsupported-claim holds |
 | Research planning | [Research Context](skills/research-context/SKILL.md) | `context` — scope handoff, allowlisted file inventory and incremental diff |
 | Research planning | [Research Filter](skills/research-filter/SKILL.md) | `filter` — evidence-backed eligibility gates |
 | Literature | [Research Literature](skills/research-literature/SKILL.md) | `literature` — search exported bibliography, detect duplicate/conflicting DOI and unresolved citation keys |
@@ -20,6 +23,19 @@
 | Reproducibility | [Research Reproduce](skills/research-reproduce/SKILL.md) | `reproduce` — explicit run manifest and SHA-256 drift detection |
 
 **Two ways to use it:** natural-language workflow skills in Codex, or deterministic local commands without an AI model. Each skill includes its own independent helper. An ordinary task only loads the relevant skill, not the entire toolbox.
+
+## Research Mode: one entry point for complex research
+
+Instead of choosing skills one by one, use `$research-mode` with a goal, allowed scope and observable acceptance conditions. The coordinator chooses among **12 research playbooks with 60 specific steps**, from question selection to writing and reproducibility, and follows 12 documented operating principles. Each route recommends the appropriate installed skill or a manual/domain-specific fallback. It does not impose extra tasks or execute external actions without authorization.
+
+The offline planner receives a selected workflow ID and emits a plan with explicit dependencies, evidence checks and user acceptance criteria. Checkpoints retain verified stages so a new session can resume pending work. If an upstream input changes, the invalidate command clears only affected downstream checks; untouched steps remain reusable.
+
+~~~sh
+node toolbox.js mode list
+node examples/mode/demo.js mode-output
+~~~
+
+The synthetic [interruption recovery demo](examples/mode/README.md) exercises the plan/checkpoint, corrects only a stale report value, preserves an unresolved conversion note and detects downstream invalidation. It also demonstrates experimental design matrix coverage and writing-packet claim holds. This is a deterministic process simulation, not an AI behavior benchmark.
 
 ## Try the toolbox in one minute
 
@@ -47,7 +63,7 @@ Copy each complete directory inside `skills/` to your actual Codex skills folder
 | Windows PowerShell | `.\install.ps1` |
 | macOS/Linux | `sh install.sh` |
 
-For existing ResearchForge users, safely add only the four v0.2 skills to your current installation:
+For existing v0.1 ResearchForge users, safely add the four v0.2 skills to your current installation:
 
 ```powershell
 .\install.ps1 -Destination 'D:\my-codex-home\skills' -Skills research-literature,research-data,research-analysis,research-reproduce
@@ -57,9 +73,23 @@ For existing ResearchForge users, safely add only the four v0.2 skills to your c
 sh install.sh /path/to/codex/skills research-literature research-data research-analysis research-reproduce
 ```
 
+For existing **v0.2** users, install only the three new skills:
+
+~~~powershell
+.\install.ps1 -Destination 'D:\my-codex-home\skills' -Skills research-mode,research-design,research-write
+~~~
+
+~~~sh
+sh install.sh /path/to/codex/skills research-mode research-design research-write
+~~~
+
 Use the discovery directory documented by any other compatible Agent Skills client. No client configuration is automatically changed. Reopen a conversation if new skills are not listed. Natural language may trigger discovery; explicit invocation is more predictable.
 
 ### Natural-language examples
+
+- Use `$research-mode` to coordinate this full research task, select the route, and resume from verified checkpoints.
+- Use `$research-design` to plan controlled conditions, repetitions, and review validation.
+- Use `$research-write` to draft from verified statements, separating unsupported claims.
 
 - Use `$research-literature` to reconcile these exported references and manuscript citation keys; flag missing sources.
 - Use `$research-data` to validate the CSV against these units, ranges and sample identifiers.
@@ -75,7 +105,7 @@ Complementary: [Evidence Loop for Codex](https://github.com/AxiomVanguard/eviden
 npm test
 ```
 
-The original 19 test groups remain, plus the new toolbox tests and an 18-step integrated synthetic workflow. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
+The original 19 test groups and 15 toolbox groups remain; the Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
 
 **Scope:** local reference search is not internet-wide literature search; the skill can use scholarly search tools available to the agent. A DOI format check is not registry verification. Descriptive statistics and one-at-a-time sensitivity do not establish causation, inference, or scientific validity. Hash verification does not prove that a command ran. Model behavior and time savings are not yet benchmarked.
 

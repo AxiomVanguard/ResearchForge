@@ -4,7 +4,7 @@ if (-not $Destination) {
     $homeDir = if ($env:CODEX_HOME) { $env:CODEX_HOME } else { Join-Path $HOME '.codex' }
     $Destination = Join-Path $homeDir 'skills'
 }
-$all = @('research-context','research-filter','evidence-trace','research-check','research-review','research-revision','research-literature','research-data','research-analysis','research-reproduce')
+$all = @('research-context','research-filter','evidence-trace','research-check','research-review','research-revision','research-literature','research-data','research-analysis','research-reproduce','research-mode','research-design','research-write')
 if (-not $Skills) { $Skills = $all }
 $source = Join-Path $PSScriptRoot 'skills'
 $seen = @{}

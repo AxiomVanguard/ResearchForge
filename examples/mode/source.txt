@@ -1,0 +1,1 @@
+SYNTHETIC EXAMPLE ONLY. The authoritative export is current.csv. obsolete.csv is a discarded earlier version. Correct only the value for sample-a; retain the unverified conversion note.

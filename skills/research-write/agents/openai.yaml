@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Write"
+  short_description: "Draft from evidence-backed claims"
+  default_prompt: "Use $research-write to structure and draft this section from the verified evidence, preserving qualifications."

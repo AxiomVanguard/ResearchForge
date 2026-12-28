@@ -1,0 +1,35 @@
+{
+  "taskId": "synthetic-resume-audit",
+  "workflow": "results-audit",
+  "goal": "Correct one stale synthetic report value using the latest export, without changing the unverified conversion note.",
+  "constraints": [
+    "Original inputs and obsolete export remain unchanged",
+    "Correct only the designated report value",
+    "Keep unverified conversion explicitly unresolved"
+  ],
+  "acceptance": [
+    {
+      "id": "current-export",
+      "description": "Use the declared current export, not the obsolete one"
+    },
+    {
+      "id": "correct-value",
+      "description": "Correct the designated report value to match the current export"
+    },
+    {
+      "id": "preserve-note",
+      "description": "Preserve the unresolved conversion note"
+    },
+    {
+      "id": "trace-change",
+      "description": "Record evidence for correction and preserve original files"
+    }
+  ],
+  "availableSkills": [
+    "research-context",
+    "evidence-trace",
+    "research-check",
+    "research-review",
+    "research-revision"
+  ]
+}

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Design"
+  short_description: "Plan and audit experimental condition matrices"
+  default_prompt: "Use $research-design to design and review a feasible controlled study and generate the run matrix."

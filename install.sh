@@ -2,7 +2,7 @@
 set -eu
 src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/skills
 dest=${1:-"${CODEX_HOME:-$HOME/.codex}/skills"}
-all='research-context research-filter evidence-trace research-check research-review research-revision research-literature research-data research-analysis research-reproduce'
+all='research-context research-filter evidence-trace research-check research-review research-revision research-literature research-data research-analysis research-reproduce research-mode research-design research-write'
 if [ "$#" -gt 0 ]; then shift; fi
 if [ "$#" -eq 0 ]; then set -- $all; fi
 seen=' '

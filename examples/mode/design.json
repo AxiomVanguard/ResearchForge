@@ -1,0 +1,29 @@
+{
+  "question": "Demonstrate matrix generation using fictional specimen settings",
+  "outcome": "Response (arbitrary units)",
+  "layout": "factorial",
+  "replicates": 3,
+  "observationUnit": "Independent synthetic specimen ID",
+  "replicateRationale": "Three planned replicates are an illustrative count, not a power calculation.",
+  "factors": [
+    {
+      "name": "setting",
+      "levels": [
+        "A",
+        "B"
+      ]
+    },
+    {
+      "name": "duration",
+      "levels": [
+        1,
+        2
+      ],
+      "unit": "s"
+    }
+  ],
+  "baseline": {
+    "setting": "A",
+    "duration": 1
+  }
+}

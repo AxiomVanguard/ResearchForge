@@ -1,11 +1,14 @@
 # ResearchForge｜科研工具箱
 
-**从研究问题到可复现结果。** 一套面向 Codex 的本地优先科研工具箱，包含十个可独立调用的 Skill 和对应的可执行工具，不局限于某个学科，也不要求每次加载全部技能。
+**从研究问题到可复现结果。** 一套面向 Codex 的本地优先科研工具箱，包含十三个可独立调用的 Skill 和对应的可执行工具，不局限于某个学科，也不要求每次加载全部技能。
 
 [English](README.md) · [完整案例](examples/toolbox/README.md) · [测试说明](tests/README.md)
 
 | 模块 | 技能 | 实际用途 |
 |---|---|---|
+| 总控协调 | research-mode | 根据目标路由任务、组织流程、保存验证状态并断点续接 |
+| 科研管理 | research-design | 生成实验设计条件矩阵，检查计划与实际工况覆盖 |
+| 写作质控 | research-write | 按证据组织写作结构，标记无依据和有条件的主张 |
 | 科研管理 | research-context | 接续研究进度，识别失效方案和文件变化 |
 | 科研管理 | research-filter | 按证据、可行性、验证条件筛选研究方向 |
 | 文献证据 | research-literature | 检索已导出的文献库，查重、核对 DOI 和引用键 |
@@ -16,6 +19,19 @@
 | 写作质控 | research-review | 审查研究问题、方法、证据、验证和结论的逻辑关系 |
 | 写作质控 | research-revision | 按反馈修改并检查保护项，支持可选 Word 内容快照 |
 | 结果复现 | research-reproduce | 记录输入、配置、代码和输出哈希，检查文件漂移 |
+
+## Research Mode｜科研总控模式
+
+不用自己挑十几个技能。对较复杂的任务，向 Codex 输入 `$research-mode` 和你的具体目标，模式会选择最合适的流程，按需要组合已有技能。当前包含 **12 套科研流程、60 个具体步骤、12 条科研原则**，覆盖研究选题、文献综述、参数溯源、实验设计、数据校验、分析与图表、模型验证、论文撰写、批注修订、结果审计、断点恢复和复现记录。
+
+每个步骤有输入、依赖、预期产物和可检查的完成条件。换对话时可读取保存的计划与检查点；若上游输入变化，只重新检查受影响的工作。没有安装某专用技能时采用等价的手动或专业工具，不跳过必须的检查。
+
+~~~sh
+node toolbox.js mode list
+node examples/mode/demo.js mode-output
+~~~
+
+[断点恢复合成案例](examples/mode/README.md)：用最新导出修正旧报告中的一个值，保留未核实的单位换算说明和原始文件；同时演示缺少实验工况和写作证据的检查。该流程模拟不代表 AI 实际节省时间的效果。
 
 ## 先体验，不必安装 Skill
 
@@ -43,6 +59,16 @@ node toolbox.js demo demo-output
 sh install.sh /path/to/codex/skills research-literature research-data research-analysis research-reproduce
 ```
 
+已安装 v0.2 的用户，只需添加新增的三项技能：
+
+~~~powershell
+.\install.ps1 -Destination 'D:\my-codex-home\skills' -Skills research-mode,research-design,research-write
+~~~
+
+~~~sh
+sh install.sh /path/to/codex/skills research-mode research-design research-write
+~~~
+
 自然语言可尝试自动触发，显式输入 `$research-data` 等名称更可靠。其他兼容客户端按其官方技能目录安装。
 
 ## 使用场景
@@ -57,6 +83,6 @@ sh install.sh /path/to/codex/skills research-literature research-data research-a
 
 ## 验证与边界
 
-运行 `npm test`，包括原有 19 组测试、工具箱新增测试和 18 步综合案例。Windows 另有可选 DOCX 快照测试。文献工具检索本地文献库，不直接联网抓取全文；Skill 可根据客户端能力调用外部学术检索。数值描述、单因素敏感性和文件哈希不能替代科学判断、完整统计推断或实际复现实验。尚未完成真实任务的 AI 效率对照，不承诺固定百分比提升。
+运行 `npm test`，包括原有 34 组测试、Research Mode 新增测试、18 步工具箱案例和 13 步中断恢复案例。Windows 另有可选 DOCX 快照测试。文献工具检索本地文献库，不直接联网抓取全文；Skill 可根据客户端能力调用外部学术检索。数值描述、单因素敏感性和文件哈希不能替代科学判断、完整统计推断或实际复现实验。尚未完成真实任务的 AI 效率对照，不承诺固定百分比提升。
 
 本项目遵循 MIT 授权。示例均为合成数据，原始输入文件不被修改，不收集凭据、不上传真实研究资料。
