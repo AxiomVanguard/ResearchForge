@@ -51,3 +51,6 @@ try {
     }
     Remove-Item -LiteralPath $root
 }
+
+# The deliberately failing negative fixture returned 1; the test itself passed.
+exit 0
