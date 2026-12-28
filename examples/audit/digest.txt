@@ -1,0 +1,2 @@
+Fictional digest of the bench note and the model prediction.
+@result {"key":"prediction","metric":"pulse duration","version":"violet","condition":"blue","point":"pixel east","reference":"rising edge","origin":"simulated","value":86.75,"unit":"ms"}

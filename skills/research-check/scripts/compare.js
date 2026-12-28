@@ -1,6 +1,5 @@
 'use strict';
 const fs = require('fs');
-const path = require('path');
 const read = p => JSON.parse(fs.readFileSync(p, 'utf8').replace(/^\uFEFF/, ''));
 const assert = (ok, message) => { if (!ok) throw new Error(message); };
 const str = x => typeof x === 'string' && x.trim().length > 0;
@@ -19,8 +18,7 @@ const output = (x, code=0) => { console.log(JSON.stringify(x,null,2)); process.e
 function run(fn) {
   try { fn(); } catch (e) { console.error('Invalid input: ' + e.message); process.exitCode=2; }
 }
-run(()=>{
-  const [file]=process.argv.slice(2);assert(file,'usage: compare RECORDS');const d=read(file);
+function compare(d) {
   const base=keyed(d.baseline,'key','baseline'), obs=keyed(d.observed,'key','observed');
   assert(base.size>0,'baseline required');
   for(const x of [...base.values(),...obs.values()])assert(Number.isFinite(x.value)&&str(x.unit)&&str(x.locator),'invalid value/unit/locator for '+x.key);
@@ -46,5 +44,11 @@ run(()=>{
     results.push({key:k,status:Math.abs(difference)<=tolerance?'match':'mismatch',expected:b.value,actual,unit:b.unit,difference,tolerance,baseline:b.locator,observed:o.locator});
   }
   for(const [k,o] of obs)if(!base.has(k))results.push({key:k,status:'extra',observed:o.locator});
+  return results;
+}
+module.exports = {compare};
+if (require.main === module) run(()=>{
+  const [file]=process.argv.slice(2);assert(file,'usage: compare RECORDS');
+  const results=compare(read(file));
   output({results},results.some(x=>x.status!=='match')?1:0);
 });

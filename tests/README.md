@@ -17,3 +17,9 @@ Run `npm test` or `node tests/toolbox-test.js`. The added suite covers standalon
 Run `node tests/mode-test.js` or `npm test`. The suite exercises all 12 routes and 60 planned steps, missing-skill fallback, plan identity, dependency/evidence gates, blockers, acceptance checks, selective invalidation, factorial/OAT condition coverage, protected writing claim packets, and the separate 13-step interrupted-work example. As with other tests, this verifies the deterministic helpers rather than model behavior.
 
 The offline checkpoint HTML renderer is tested for escaping untrusted input, local-only content and evidence-aware status. `node docs/generate-visuals.js --check` re-runs the synthetic mode demonstration and checks that both documentation graphics match the real output. It does not write tracked files.
+
+## Scoped audits (v0.4)
+
+Run `node tests/audit-test.js` or `npm test`. The 15 groups exercise the public CLI and standalone audit functions. They cover typed CSV handoff, explicit units and tolerances, identifiers and repeats, conflicting provenance, unknown context, missing and unsupported files, duplicate JSON fields and keys, path and link rejection, graph validation, snapshots, and unaffected files. The link fixtures require a filesystem supporting hard links and either junctions on Windows or directory symlinks elsewhere.
+
+Run `node toolbox.js demo-audit` to reproduce the synthetic comparison, source mislabel and selective update. It uses temporary copies and removes them after the run. See the [audit contract](../skills/research-check/references/audit.md).

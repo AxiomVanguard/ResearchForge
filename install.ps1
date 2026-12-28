@@ -13,6 +13,13 @@ foreach ($name in $Skills) {
     if ($seen.ContainsKey($name)) { throw "Duplicate skill: $name" }
     $seen[$name] = $true
     if (-not (Test-Path -LiteralPath (Join-Path $source "$name/SKILL.md") -PathType Leaf)) { throw "Missing source: $name" }
+    if ($name -eq 'research-check') {
+        foreach ($helper in @('compare','audit','scope','records')) {
+            if (-not (Test-Path -LiteralPath (Join-Path $source "$name/scripts/$helper.js") -PathType Leaf)) {
+                throw "Missing research-check helper: $helper"
+            }
+        }
+    }
     $target = Join-Path $Destination $name
     if (Test-Path -LiteralPath $target) { throw "Refusing to overwrite existing skill: $name" }
     # A broken symbolic link may be excluded by Test-Path.

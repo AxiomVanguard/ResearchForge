@@ -1,0 +1,3 @@
+[
+  {"key":"prediction","metric":"pulse duration","version":"violet","condition":"blue","point":"pixel east","reference":"rising edge","origin":"simulated","value":0.08675,"unit":"s"}
+]

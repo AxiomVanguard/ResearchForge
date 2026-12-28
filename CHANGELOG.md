@@ -1,5 +1,12 @@
 # Changelog
 
+## v0.4.0 — Scoped document and result audits
+
+- Adds `audit find` for explicit local text searches and `audit run` for typed source and document records. Reports missing records, context conflicts, origin conflicts and unsupported inputs separately.
+- Counts sample IDs, sample–stage pairs and repeated readings. Reports declared downstream dependencies affected by changed or unavailable files.
+- Reuses the numeric comparison in `check`. Adds no runtime dependency or new skill. Both installers check the complete research-check helper set before copying.
+- Adds `demo-audit`, bilingual usage notes and 15 test groups. Keeps the existing 13 skills and CLI commands.
+
 ## v0.3.0 — Research Mode
 
 - Adds Research Mode, Research Design and Research Write to the original ten independent skills.

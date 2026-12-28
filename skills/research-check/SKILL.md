@@ -13,4 +13,10 @@ Verify agreement across representations of the same result, not just matching di
 5. Classify each discrepancy: stale artifact, conversion/rounding, transcription, different definition/condition, genuine computation difference, or unknown. Resolve root cause in the canonical source only when authorized. Regenerate dependent outputs, rerun relevant checks and visually inspect final deliverables; preserve independent experimental outcomes rather than forcing agreement.
 6. Deliver discrepancy table (key, expected, actual, difference, source/locator, disposition), verified scope and unresolved omissions. A numeric checker is not proof of statistical validity, source authenticity, or the correctness of the baseline.
 
+## Linked documents and repeated observations
+
+Use the [scoped audit contract](references/audit.md) when several files share results, records have context or origin labels, or an upstream file has changed. From this skill directory run `node scripts/audit.js find ROOT REQUEST.json` on approved text only. Confirm candidates with the user’s scope before including them in the plan. Run `node scripts/audit.js run ROOT PLAN.json [PREVIOUS.json]` on independently recorded values.
+
+Check the source declarations against original evidence. Keep planned, simulated and measured results separate. Report distinct sample IDs, stages and repeated readings separately. Verify physical independence from the design. Inspect inaccessible files, unmarked prose and figures manually. Follow changed dependencies through the impact list and review the results before accepting a new snapshot.
+
 Use Evidence Trace for provenance and Research Revision for protected modifications if installed.

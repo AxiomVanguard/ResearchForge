@@ -11,6 +11,11 @@ for name do
   case "$seen" in *" $name "*) echo "Duplicate skill: $name" >&2; exit 1;; esac
   seen="$seen$name "
   [ -f "$src/$name/SKILL.md" ] || { echo "Missing source: $name" >&2; exit 1; }
+  if [ "$name" = research-check ]; then
+    for helper in compare audit scope records; do
+      [ -f "$src/$name/scripts/$helper.js" ] || { echo "Missing research-check helper: $helper" >&2; exit 1; }
+    done
+  fi
   [ ! -e "$dest/$name" ] && [ ! -L "$dest/$name" ] || { echo "Refusing to overwrite $name" >&2; exit 1; }
 done
 mkdir -p "$dest"

@@ -19,7 +19,7 @@
 | 文献证据 | evidence-trace | 追溯参数、公式和观点依据，核验实际原文 |
 | 数据分析 | research-data | 校验实验/模拟数据类型、缺失、区间和样本键，生成独立清洗结果 |
 | 数据分析 | research-analysis | 分组统计、单因素敏感性分析、带单位的 SVG 散点图 |
-| 写作质控 | research-check | 对比论文、图表、程序的数值和单位 |
+| 写作质控 | research-check | 用 `check` 核对数值和单位，用 `audit` 查来源、重复读数和受影响的文档 |
 | 写作质控 | research-review | 审查研究问题、方法、证据、验证和结论的逻辑关系 |
 | 写作质控 | research-revision | 按反馈修改并检查保护项，支持可选 Word 内容快照 |
 | 结果复现 | research-reproduce | 记录输入、配置、代码和输出哈希，检查文件漂移 |
@@ -51,7 +51,24 @@ node toolbox.js demo demo-output
 
 最后一个命令会生成一个新的 `demo-output` 目录，里面有 JSON 检查报告、统计结果、SVG 科研图和复现清单。通过一个合成研究案例，贯穿十项工具，演示如何发现缺失引用、重复样本、异常数据、论文数据过期、验证不足和输出变化。
 
+## 核对关联文档和试验记录（v0.4.0）
+
+~~~sh
+node toolbox.js demo-audit
+node toolbox.js audit find examples/audit search.json
+node toolbox.js audit run examples/audit plan.json
+~~~
+
+[虚构的信号灯案例](examples/audit/plan.json)用五条源记录核对三份文档中的六处数值。其中四次读数来自两个样品，按样品和阶段划分后有三组，一组进行了重复测量。演示程序会把一条模拟结果写成实测，再检查能否发现错误。随后它在临时副本中修改一条源记录，列出需要复查的两份文档。独立的预测文件不受影响。
+
+`find` 只在明确列出的本地 UTF-8 文件中查找原词，给出行号。`run` 检查 JSON 记录，以及 Markdown 和 TXT 中明确标记的记录。它先核对版本、工况、测点、参照点和来源，再比较数值。把上次的报告文件名加在方案文件名后面，就能查看文件变化和影响范围。详见[输入格式与限制](skills/research-check/references/audit.md)。
+
+PDF、DOCX 和 PPTX 会列为未支持的格式。正文语义、图片、来源真实性和样品独立性仍需人工核实。只选择已经确认可以读取的文件。
+
 ## 安装进 Codex
+
+新版功能放在 `research-check` 中，仍然是 13 项技能。可在新的目录试装这一项。Windows 用 `./install.ps1 -Destination ./preview-skills -Skills research-check`，其他平台用 `sh install.sh ./preview-skills research-check`。已经安装旧版的用户可以先比较两份目录，保留自己的修改。直接运行工具箱无需安装。
+
 
 首次安装时 Windows PowerShell 运行 `.\install.ps1`；Mac/Linux 运行 `sh install.sh`。可传入实际 skills 目录。脚本不覆盖已有技能。
 
@@ -89,6 +106,6 @@ sh install.sh /path/to/codex/skills research-mode research-design research-write
 
 ## 验证与边界
 
-运行 `npm test`，包括原有 34 组测试、Research Mode 新增测试、18 步工具箱案例和 13 步中断恢复案例。Windows 另有可选 DOCX 快照测试。文献工具检索本地文献库，不直接联网抓取全文；Skill 可根据客户端能力调用外部学术检索。数值描述、单因素敏感性和文件哈希不能替代科学判断、完整统计推断或实际复现实验。尚未完成真实任务的 AI 效率对照，不承诺固定百分比提升。
+运行 `npm test`，包括原有 34 组测试、17 组 Research Mode 测试、15 组关联文档核查测试、18 步工具箱案例和 13 步中断恢复案例。Windows 另有可选 DOCX 快照测试。文献工具检索本地文献库，不直接联网抓取全文；Skill 可根据客户端能力调用外部学术检索。数值描述、单因素敏感性和文件哈希不能替代科学判断、完整统计推断或实际复现实验。尚未完成真实任务的 AI 效率对照，不承诺固定百分比提升。
 
 本项目遵循 MIT 授权。示例均为合成数据，原始输入文件不被修改，不收集凭据、不上传真实研究资料。

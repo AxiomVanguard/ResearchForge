@@ -1,0 +1,55 @@
+{
+  "sources": [
+    {
+      "path": "pulses.json",
+      "origin": "measured",
+      "keys": [
+        "pulse-a",
+        "pulse-b",
+        "pulse-c",
+        "pulse-d"
+      ]
+    },
+    {
+      "path": "prediction.json",
+      "origin": "simulated",
+      "keys": [
+        "prediction"
+      ]
+    }
+  ],
+  "documents": [
+    {
+      "path": "note.md",
+      "expects": [
+        "pulse-a",
+        "pulse-b",
+        "pulse-c",
+        "pulse-d"
+      ]
+    },
+    {
+      "path": "digest.txt",
+      "expects": [
+        "prediction"
+      ],
+      "dependsOn": [
+        "note.md"
+      ]
+    },
+    {
+      "path": "forecast.json",
+      "expects": [
+        "prediction"
+      ]
+    }
+  ],
+  "conversions": [
+    {
+      "from": "s",
+      "to": "ms",
+      "scale": 1000,
+      "offset": 0
+    }
+  ]
+}

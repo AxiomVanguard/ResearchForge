@@ -21,7 +21,7 @@
 | Literature | [Evidence Trace](skills/evidence-trace/SKILL.md) | `trace` — claim/source register, quote/hash check |
 | Data & analysis | [Research Data](skills/research-data/SKILL.md) | `data` — typed CSV validation, missing/range/duplicate-key checks, derived JSON |
 | Data & analysis | [Research Analysis](skills/research-analysis/SKILL.md) | `analysis` — grouped descriptive stats, OAT sensitivity, SVG scatter |
-| Writing & QA | [Research Check](skills/research-check/SKILL.md) | `check` — same-key numeric and unit consistency |
+| Writing & QA | [Research Check](skills/research-check/SKILL.md) | `check` for value and unit checks, `audit` for linked files, context, origin, repeats and change impact |
 | Writing & QA | [Research Review](skills/research-review/SKILL.md) | `review` — question–method–evidence–validation map |
 | Writing & QA | [Research Revision](skills/research-revision/SKILL.md) | `revision` — protected elements; optional read-only Word snapshot |
 | Reproducibility | [Research Reproduce](skills/research-reproduce/SKILL.md) | `reproduce` — explicit run manifest and SHA-256 drift detection |
@@ -60,7 +60,22 @@ node toolbox.js demo demo-output
 
 The synthetic case exercises all ten tools, catches an unresolved citation, invalid/duplicate data, a stale manuscript value, pending validation and changed output bytes. Every expected finding is tested. See the [walkthrough](examples/toolbox/README.md) for specific commands, inputs and outputs.
 
+## Audit linked documents (v0.4.0)
+
+~~~sh
+node toolbox.js demo-audit
+node toolbox.js audit find examples/audit search.json
+node toolbox.js audit run examples/audit plan.json
+~~~
+
+The [fictional beacon example](examples/audit/plan.json) checks six reported values against five source records. Four readings come from two sample IDs across three sample–stage pairs. The demo detects a simulated value presented as measured, changes a source in a temporary copy and lists the two documents to review. A separate forecast remains outside the affected list.
+
+Use `find` with a reviewed list of local UTF-8 files. It reports literal hit locations only. Use `run` for JSON records or explicitly marked lines in Markdown and TXT documents. It checks context and origin before numeric comparison. Supply a prior report as a third argument after ROOT and PLAN to see file changes and downstream impact. Read the [input contract and limits](skills/research-check/references/audit.md) before selecting files. The tool flags unsupported formats including PDF, DOCX and PPTX. Review prose, figures, source authenticity and experimental independence separately.
+
 ## Install Codex skills
+
+The audit ships inside `research-check`. There are still 13 skills. To try only this version in a fresh directory, use `./install.ps1 -Destination ./preview-skills -Skills research-check` or `sh install.sh ./preview-skills research-check`. If you already have a copy, compare the directories and preserve local edits before changing your setup. You can also run the CLI directly without installing.
+
 
 Copy each complete directory inside `skills/` to your actual Codex skills folder (`$CODEX_HOME/skills`, or `~/.codex/skills`). The installers preflight every selected skill and refuse existing targets rather than overwriting your work.
 
@@ -111,7 +126,7 @@ Complementary: [Evidence Loop for Codex](https://github.com/AxiomVanguard/eviden
 npm test
 ```
 
-The original 19 test groups and 15 toolbox groups remain; the Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
+The suite includes 15 linked-audit groups alongside 19 original and 15 toolbox groups. The Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
 
 **Scope:** local reference search is not internet-wide literature search; the skill can use scholarly search tools available to the agent. A DOI format check is not registry verification. Descriptive statistics and one-at-a-time sensitivity do not establish causation, inference, or scientific validity. Hash verification does not prove that a command ran. Model behavior and time savings are not yet benchmarked.
 
