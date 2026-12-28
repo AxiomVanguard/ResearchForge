@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Reproduce"
+  short_description: "Capture and verify a run manifest"
+  default_prompt: "Use $research-reproduce to record the exact inputs and outputs for this research run."

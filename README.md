@@ -1,60 +1,84 @@
 # ResearchForge
 
-**Six practical, composable Agent Skills for evidence-centered research.** Built for Codex; designed around everyday research workflows rather than a particular discipline. The goal is less context loss, fewer untraceable claims, and fewer avoidable revisions.
+**From research question to reproducible result.** A local-first toolbox of ten independent Agent Skills and executable checks for Codex, built for day-to-day research rather than one field or application.
 
-[中文说明](README.zh-CN.md) · [Validation](tests/README.md) · [Example](examples/README.md) · MIT License
+[中文说明](README.zh-CN.md) · [Walkthrough](examples/toolbox/README.md) · [Validation](tests/README.md) · MIT License
 
-| Skill | Use it when | Output / deterministic aid |
+### Five research modules, ten practical tools
+
+| Module | Skill | Executable command / output |
 |---|---|---|
-| [Research Context](skills/research-context/SKILL.md) | Returning to an interrupted project or handing work off | Compact current-state handoff; allowlisted SHA-256 inventory/diff |
-| [Research Filter](skills/research-filter/SKILL.md) | Choosing among questions or methods | Evidence-backed hard/soft gates; eligibility checker |
-| [Evidence Trace](skills/evidence-trace/SKILL.md) | Auditing claims, parameters, formulas, references | Claim/source register; local quote/hash checker |
-| [Research Check](skills/research-check/SKILL.md) | Reconciling tables, plots, code and reports | Keyed numeric comparisons with explicit unit conversion/tolerance |
-| [Research Review](skills/research-review/SKILL.md) | Reviewing a proposal or manuscript | Question-method-evidence-validation map and prioritized critique |
-| [Research Revision](skills/research-revision/SKILL.md) | Applying supervisor feedback or format-only edits | Protected-element difference audit; optional read-only DOCX snapshot |
+| Research planning | [Research Context](skills/research-context/SKILL.md) | `context` — scope handoff, allowlisted file inventory and incremental diff |
+| Research planning | [Research Filter](skills/research-filter/SKILL.md) | `filter` — evidence-backed eligibility gates |
+| Literature | [Research Literature](skills/research-literature/SKILL.md) | `literature` — search exported bibliography, detect duplicate/conflicting DOI and unresolved citation keys |
+| Literature | [Evidence Trace](skills/evidence-trace/SKILL.md) | `trace` — claim/source register, quote/hash check |
+| Data & analysis | [Research Data](skills/research-data/SKILL.md) | `data` — typed CSV validation, missing/range/duplicate-key checks, derived JSON |
+| Data & analysis | [Research Analysis](skills/research-analysis/SKILL.md) | `analysis` — grouped descriptive stats, OAT sensitivity, SVG scatter |
+| Writing & QA | [Research Check](skills/research-check/SKILL.md) | `check` — same-key numeric and unit consistency |
+| Writing & QA | [Research Review](skills/research-review/SKILL.md) | `review` — question–method–evidence–validation map |
+| Writing & QA | [Research Revision](skills/research-revision/SKILL.md) | `revision` — protected elements; optional read-only Word snapshot |
+| Reproducibility | [Research Reproduce](skills/research-reproduce/SKILL.md) | `reproduce` — explicit run manifest and SHA-256 drift detection |
 
-Each skill is independently installable. Only load the skill appropriate to the current task. This collection complements [Evidence Loop for Codex](https://github.com/AxiomVanguard/evidence-loop-for-codex), which coordinates complex execution and verification. It does not replace domain methods, discipline-specific evidence standards or human scientific judgment.
+**Two ways to use it:** natural-language workflow skills in Codex, or deterministic local commands without an AI model. Each skill includes its own independent helper. An ordinary task only loads the relevant skill, not the entire toolbox.
 
-## Install
+## Try the toolbox in one minute
 
-Clone or download the repository. Copy the **six individual directories** inside `skills/` into your Codex skills folder (`$CODEX_HOME/skills`, or `~/.codex/skills` when CODEX_HOME is unset). Don't copy only SKILL.md; references and scripts belong with it.
-
-Windows PowerShell, from the repository:
-
-```powershell
-.\install.ps1
-# Or specify your actual custom Codex skills directory:
-.\install.ps1 -Destination 'D:\my-codex-home\skills'
-```
-
-macOS/Linux, from the repository:
+Clone/download the repository; install Node.js 14+ if needed. No npm install, package dependencies, API keys, or network access required for local commands.
 
 ```sh
-sh install.sh
-# or sh install.sh /path/to/codex/skills
+node toolbox.js help
+node toolbox.js demo
 ```
 
-Installers refuse existing target skill directories rather than overwriting local edits. If updating, review existing changes and back up your old skill directories first. For a different compatible Agent Skills client, use its documented discovery directory. No client configuration is changed automatically. Start a fresh Codex conversation if skills are not yet listed. Natural requests may trigger skills; explicit invocation is more predictable.
+To retain real outputs (JSON audit reports and an SVG figure), supply a new directory that does not yet exist:
 
-## Try it
+```sh
+node toolbox.js demo demo-output
+```
 
-- `Use $research-context to recover the latest active research decisions and next action from these project files.`
-- `Use $research-filter to compare these three study designs against the agreed hard constraints.`
-- `Use $evidence-trace to audit the source of each parameter in this table.`
-- `Use $research-check to reconcile the manuscript tables with the latest experiment results.`
-- `Use $research-review to assess whether my methods and validation support the conclusions.`
-- `Use $research-revision to fix only the supervisor's latest comments and verify protected content.`
+The synthetic case exercises all ten tools, catches an unresolved citation, invalid/duplicate data, a stale manuscript value, pending validation and changed output bytes. Every expected finding is tested. See the [walkthrough](examples/toolbox/README.md) for specific commands, inputs and outputs.
 
-The optional helpers require **Node.js 14+**; no package installation, API key or network access. The optional DOCX snapshot uses PowerShell and .NET's ZIP/XML readers. The skills also work manually when a helper is unavailable. All helpers are read-only with respect to input files.
+## Install Codex skills
 
-## Validation & limitations
+Copy each complete directory inside `skills/` to your actual Codex skills folder (`$CODEX_HOME/skills`, or `~/.codex/skills`). The installers preflight every selected skill and refuse existing targets rather than overwriting your work.
 
-Run `node tests/run.js`. CI runs the test suite on Linux and Windows; a Windows-only optional synthetic DOCX test runs in PowerShell. See [tests](tests/README.md) for coverage. The helpers check deterministic invariants on actual inputs; they do not establish scientific truth, model behavioral improvement, or comprehensive document preservation. Externally referenced evidence remains unverified unless independently inspected. No invented efficiency statistics or benchmark claims.
+| Platform | New installation |
+|---|---|
+| Windows PowerShell | `.\install.ps1` |
+| macOS/Linux | `sh install.sh` |
 
-## Privacy
+For existing ResearchForge users, safely add only the four v0.2 skills to your current installation:
 
-No telemetry, credentials, hidden memory scraping, hosted dependency or automatic publication. The context inventory reads only explicitly allowlisted project files. All demonstrations are fabricated research examples, not real unpublished data. Keep your real handoffs, claim registers and sources in your own authorized project workspace.
+```powershell
+.\install.ps1 -Destination 'D:\my-codex-home\skills' -Skills research-literature,research-data,research-analysis,research-reproduce
+```
 
-## License
+```sh
+sh install.sh /path/to/codex/skills research-literature research-data research-analysis research-reproduce
+```
 
-MIT. This is an original companion collection to Evidence Loop, not a copy of a previously published scientific skill pack.
+Use the discovery directory documented by any other compatible Agent Skills client. No client configuration is automatically changed. Reopen a conversation if new skills are not listed. Natural language may trigger discovery; explicit invocation is more predictable.
+
+### Natural-language examples
+
+- Use `$research-literature` to reconcile these exported references and manuscript citation keys; flag missing sources.
+- Use `$research-data` to validate the CSV against these units, ranges and sample identifiers.
+- Use `$research-analysis` to compare repeated measurements and create a labeled plot without silently dropping data.
+- Use `$research-check` to reconcile the latest outputs and manuscript results.
+- Use `$research-reproduce` to capture the files for this run and verify them before rerunning.
+
+Complementary: [Evidence Loop for Codex](https://github.com/AxiomVanguard/evidence-loop-for-codex) provides a research-oriented execution and verification loop. ResearchForge offers concrete workflows and tools; use Evidence Loop alongside it when available, rather than requiring it as a dependency.
+
+## Validation
+
+```sh
+npm test
+```
+
+The original 19 test groups remain, plus the new toolbox tests and an 18-step integrated synthetic workflow. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
+
+**Scope:** local reference search is not internet-wide literature search; the skill can use scholarly search tools available to the agent. A DOI format check is not registry verification. Descriptive statistics and one-at-a-time sensitivity do not establish causation, inference, or scientific validity. Hash verification does not prove that a command ran. Model behavior and time savings are not yet benchmarked.
+
+No telemetry, credential collection, hidden memory scraping, hosted dependency or automatic publication. Inputs are read-only; derived reports and figures are written only through explicit output redirection or a new demo directory. Use authorized files and keep unpublished work in a private workspace.
+
+MIT License. All examples are fabricated for validation, not actual research.

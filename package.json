@@ -1,0 +1,10 @@
+{
+  "name": "researchforge-toolbox",
+  "version": "0.2.0",
+  "private": true,
+  "description": "Local, evidence-centered research tools and independent Agent Skills",
+  "license": "MIT",
+  "engines": {"node": ">=14"},
+  "bin": {"researchforge": "toolbox.js"},
+  "scripts": {"test": "node tests/run.js && node tests/toolbox-test.js", "demo": "node toolbox.js demo"}
+}

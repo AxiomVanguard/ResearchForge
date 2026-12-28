@@ -1,0 +1,29 @@
+#!/usr/bin/env node
+'use strict';
+const path=require('path'),cp=require('child_process');
+const tools={
+  context:['research-context','inventory','snapshot ROOT ALLOWLIST | diff OLD NEW'],
+  filter:['research-filter','screen','REGISTER'],
+  literature:['research-literature','literature','audit BIB [CITATIONS] | search BIB QUERY'],
+  trace:['evidence-trace','trace','ROOT REGISTER'],
+  data:['research-data','data','profile|prepare CSV SCHEMA'],
+  check:['research-check','compare','RECORDS'],
+  analysis:['research-analysis','analysis','summary DATA FIELD [GROUP] | sensitivity SPEC | plot DATA X Y XLABEL YLABEL'],
+  review:['research-review','review-map','MAP'],
+  revision:['research-revision','revision','CONTRACT'],
+  reproduce:['research-reproduce','reproduce','capture|verify ROOT PLAN_OR_MANIFEST']
+};
+const [cmd,...args]=process.argv.slice(2);
+function help(){
+  console.log('ResearchForge | local research toolbox\nUsage: node toolbox.js COMMAND [ARGS]\n');
+  for(const [name,[,,usage]] of Object.entries(tools))console.log('  '+name.padEnd(12)+usage);
+  console.log('  demo         Run the synthetic end-to-end research case');
+  console.log('  help         Show this guide\nInputs remain read-only; use shell redirection to save JSON or SVG outputs.\nExit: 0 completed, 1 reported findings (command dependent), 2 invalid input.');
+}
+if(!cmd||cmd==='help'||cmd==='--help'||cmd==='-h')help();
+else if(cmd==='demo'||Object.prototype.hasOwnProperty.call(tools,cmd)){
+  const script=cmd==='demo'?path.join(__dirname,'examples','toolbox','demo.js'):path.join(__dirname,'skills',tools[cmd][0],'scripts',tools[cmd][1]+'.js');
+  const r=cp.spawnSync(process.execPath,[script,...args],{stdio:'inherit'});
+  if(r.error){console.error(r.error.message);process.exitCode=2;}
+  else process.exitCode=r.status===null?2:r.status;
+}else{console.error('Unknown command: '+cmd);help();process.exitCode=2;}

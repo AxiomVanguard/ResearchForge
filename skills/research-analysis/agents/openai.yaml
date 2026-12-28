@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Analysis"
+  short_description: "Compute summaries and sensitivity"
+  default_prompt: "Use $research-analysis to analyze prepared measurements and generate a labeled figure."

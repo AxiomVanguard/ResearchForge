@@ -1,35 +1,62 @@
-# ResearchForge｜科研工作流技能库
+# ResearchForge｜科研工具箱
 
-**从科研实际痛点出发，为 Codex 设计六个跨学科、可独立调用的技能。** 不针对特定软件或学科，也不把所有科研任务塞进一个大提示词。
+**从研究问题到可复现结果。** 一套面向 Codex 的本地优先科研工具箱，包含十个可独立调用的 Skill 和对应的可执行工具，不局限于某个学科，也不要求每次加载全部技能。
 
-| 技能 | 解决的问题 | 具体产物 |
+[English](README.md) · [完整案例](examples/toolbox/README.md) · [测试说明](tests/README.md)
+
+| 模块 | 技能 | 实际用途 |
 |---|---|---|
-| research-context 科研进度接续 | 换对话后忘记研究边界，旧方案重新被提出 | 当前决策、失效方案、证据位置、下一步；增量文件哈希清单 |
-| research-filter 研究方案筛选 | 方案看起来可行却缺乏研究价值、数据或验证条件 | 硬门槛与软条件、逐项证据、淘汰原因、最小验证方案 |
-| evidence-trace 研究依据溯源 | 不知道参数、公式、观点的真实来源 | 主张与出处台账、适用条件、推导过程；本地原文及哈希核验 |
-| research-check 科研成果一致性 | 论文、表格、图表和程序沿用不同版本数据 | 按同一工况/样本/指标核对的差异表，明确单位和容差 |
-| research-review 研究逻辑审查 | 章节之间脱节、方法答不出问题、验证支撑不了结论 | 问题—方法—证据—验证—结论映射，按影响程度提出修正 |
-| research-revision 科研无损修改 | 修改批注或版式时，不小心改坏其他数据、公式或内容 | 修改范围、修改前后保护项比对，交付前实际文档检查 |
+| 科研管理 | research-context | 接续研究进度，识别失效方案和文件变化 |
+| 科研管理 | research-filter | 按证据、可行性、验证条件筛选研究方向 |
+| 文献证据 | research-literature | 检索已导出的文献库，查重、核对 DOI 和引用键 |
+| 文献证据 | evidence-trace | 追溯参数、公式和观点依据，核验实际原文 |
+| 数据分析 | research-data | 校验实验/模拟数据类型、缺失、区间和样本键，生成独立清洗结果 |
+| 数据分析 | research-analysis | 分组统计、单因素敏感性分析、带单位的 SVG 散点图 |
+| 写作质控 | research-check | 对比论文、图表、程序的数值和单位 |
+| 写作质控 | research-review | 审查研究问题、方法、证据、验证和结论的逻辑关系 |
+| 写作质控 | research-revision | 按反馈修改并检查保护项，支持可选 Word 内容快照 |
+| 结果复现 | research-reproduce | 记录输入、配置、代码和输出哈希，检查文件漂移 |
 
-## 安装和调用
+## 先体验，不必安装 Skill
 
-下载或 clone 本仓库，将 `skills/` 中六个完整文件夹复制至 Codex 的实际 skills 目录。Windows 可运行 `.\install.ps1`（PowerShell），Mac/Linux 可运行 `sh install.sh`。自定义 Codex Home 时传入实际 skills 目录。已有同名技能时脚本会停止，不覆盖。重新打开对话后输入自然语言即可尝试触发；明确调用可使用 `$research-context` 等名称。
+下载或 clone 仓库，电脑需要 Node.js 14+。本地工具无需安装第三方依赖，不需要 API 密钥。
 
-示例：
+```sh
+node toolbox.js help
+node toolbox.js demo
+node toolbox.js demo demo-output
+```
 
-- 使用 $research-context，从这些项目材料恢复目前的研究进展，识别已放弃方案，接着完成当前任务。
-- 使用 $research-filter，按照真实性、研究空白、创新性、可行性和验证条件筛选这几个方向。
-- 使用 $evidence-trace，逐项核验参数表的来源、适用条件和推导过程。
-- 使用 $research-check，对照最新计算结果核对论文表格和图片。
-- 使用 $research-review，判断研究问题、方法和验证是否真正支撑结论。
-- 使用 $research-revision，只按最新批注修改，保留其他正确内容、公式和数据。
+最后一个命令会生成一个新的 `demo-output` 目录，里面有 JSON 检查报告、统计结果、SVG 科研图和复现清单。通过一个合成研究案例，贯穿十项工具，演示如何发现缺失引用、重复样本、异常数据、论文数据过期、验证不足和输出变化。
 
-与 [Evidence Loop](https://github.com/AxiomVanguard/evidence-loop-for-codex) 配合使用：Evidence Loop 负责复杂任务的执行、检查、修正闭环，六个技能负责具体科研流程。无需安装其中一个才能使用其他技能。
+## 安装进 Codex
 
-## 验证
+首次安装时 Windows PowerShell 运行 `.\install.ps1`；Mac/Linux 运行 `sh install.sh`。可传入实际 skills 目录。脚本不覆盖已有技能。
 
-可运行 `node tests/run.js`，使用真实命令测试正常输入和故意引入的错误。每个技能对应可复用的本地辅助脚本；没有 API 密钥、网络依赖或后台服务。Windows 的 DOCX 内容快照辅助工具还需 PowerShell。自然语言流程也可以手动执行。
+已安装旧版六项技能的用户，只需安装四项新增技能：
 
-注意：结构化校验不等于科研正确性，不会代替研究者判断，也不承诺固定比例的省时效果。实际研究效率仍需真实任务对照验证。
+```powershell
+.\install.ps1 -Destination 'D:\my-codex-home\skills' -Skills research-literature,research-data,research-analysis,research-reproduce
+```
 
-本项目按 MIT 授权；示例均为合成数据。不要把真实未公开研究资料或交接记录推送到公共仓库。
+```sh
+sh install.sh /path/to/codex/skills research-literature research-data research-analysis research-reproduce
+```
+
+自然语言可尝试自动触发，显式输入 `$research-data` 等名称更可靠。其他兼容客户端按其官方技能目录安装。
+
+## 使用场景
+
+- 文献：“核验正文引用是否能在我的文献库找到，标记重复 DOI 和缺失原文。”
+- 数据：“检查这份试验或模拟结果的单位、缺失值和样本编号，不改原数据。”
+- 分析：“按工况分组统计，对比参数变化，并生成标注单位的图。”
+- 写作：“按最新结果核对报告和图表，检查修改有没有误伤正确内容。”
+- 复现：“保存这次运行的输入与结果清单，下次计算先检查版本有没有变化。”
+
+[Evidence Loop](https://github.com/AxiomVanguard/evidence-loop-for-codex) 作为配套执行与验证流程，可与工具箱协作，不是强制依赖。
+
+## 验证与边界
+
+运行 `npm test`，包括原有 19 组测试、工具箱新增测试和 18 步综合案例。Windows 另有可选 DOCX 快照测试。文献工具检索本地文献库，不直接联网抓取全文；Skill 可根据客户端能力调用外部学术检索。数值描述、单因素敏感性和文件哈希不能替代科学判断、完整统计推断或实际复现实验。尚未完成真实任务的 AI 效率对照，不承诺固定百分比提升。
+
+本项目遵循 MIT 授权。示例均为合成数据，原始输入文件不被修改，不收集凭据、不上传真实研究资料。

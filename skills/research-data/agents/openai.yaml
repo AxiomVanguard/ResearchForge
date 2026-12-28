@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Data"
+  short_description: "Validate and prepare research data"
+  default_prompt: "Use $research-data to profile this dataset with explicit units and sample keys."

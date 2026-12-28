@@ -2,13 +2,19 @@
 set -eu
 src=$(CDPATH= cd -- "$(dirname -- "$0")" && pwd)/skills
 dest=${1:-"${CODEX_HOME:-$HOME/.codex}/skills"}
-names='research-context research-filter evidence-trace research-check research-review research-revision'
-for name in $names; do
+all='research-context research-filter evidence-trace research-check research-review research-revision research-literature research-data research-analysis research-reproduce'
+if [ "$#" -gt 0 ]; then shift; fi
+if [ "$#" -eq 0 ]; then set -- $all; fi
+seen=' '
+for name do
+  case " $all " in *" $name "*) ;; *) echo "Unknown skill: $name" >&2; exit 1;; esac
+  case "$seen" in *" $name "*) echo "Duplicate skill: $name" >&2; exit 1;; esac
+  seen="$seen$name "
   [ -f "$src/$name/SKILL.md" ] || { echo "Missing source: $name" >&2; exit 1; }
   [ ! -e "$dest/$name" ] && [ ! -L "$dest/$name" ] || { echo "Refusing to overwrite $name" >&2; exit 1; }
 done
 mkdir -p "$dest"
-for name in $names; do
+for name do
   cp -R "$src/$name" "$dest/$name"
   echo "Installed $name"
 done

@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Literature"
+  short_description: "Build and audit a reference corpus"
+  default_prompt: "Use $research-literature to audit my reference list against the manuscript citations."

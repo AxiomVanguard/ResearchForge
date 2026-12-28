@@ -1,0 +1,1 @@
+SYNTHETIC EXAMPLE ONLY. Six independent sample identifiers are used, three per load condition. Response is measured in millimetres and load in newtons. The illustrative numerical model is response = load / stiffness. The dataset is fabricated and does not represent an actual experiment or establish a physical law.

@@ -1,0 +1,11 @@
+{
+  "key":["sample","replicate"],
+  "missingTokens":["","NA"],
+  "columns":[
+    {"name":"sample","type":"string","required":true},
+    {"name":"replicate","type":"integer","required":true,"min":1},
+    {"name":"group","type":"string","required":true},
+    {"name":"load","type":"number","required":true,"unit":"N","min":0},
+    {"name":"response","type":"number","required":true,"unit":"mm","min":0}
+  ]
+}

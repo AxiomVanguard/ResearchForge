@@ -7,3 +7,7 @@ Windows: also run `.\tests\word-snapshot-test.ps1` in PowerShell. It creates sma
 Exit codes: 0 means the declared check succeeded (or no deterministic failure was found; read unchecked statuses); 1 means relevant discrepancy, ineligible routes, or incomplete validation; 2 means malformed input. The inventory diff itself returns 0 on valid inputs even when changes/missing records are present.
 
 No test measures agent decision quality or time savings. A useful next evaluation is to run the same representative research task with and without a skill, blind-review the outputs against the same acceptance criteria, and record time, tool calls, missed errors and unnecessary changes.
+
+## Toolbox (v0.2)
+
+Run `npm test` or `node tests/toolbox-test.js`. The added suite covers standalone skill metadata, local reference search/citation reconciliation and conflicting DOI, quoted CSV/CRLF/BOM and explicit typing, missing/range/duplicate/ragged record detection, grouped sample statistics, local sensitivity with zero-baseline handling, escaped SVG labels, and hash manifest missing/changed/traversal cases. The synthetic 18-step integrated demo executes all ten tools through the public launcher. This validates deterministic tools, not model behavior.

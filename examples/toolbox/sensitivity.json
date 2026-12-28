@@ -1,0 +1,8 @@
+{
+  "responseUnit":"mm",
+  "baseline":{"parameters":{"load":10,"stiffness":5},"response":2},
+  "cases":[
+    {"id":"load-up","parameters":{"load":15,"stiffness":5},"response":3},
+    {"id":"stiffness-up","parameters":{"load":10,"stiffness":10},"response":1}
+  ]
+}
