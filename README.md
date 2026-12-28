@@ -1,4 +1,4 @@
-# Research Workflow Skills
+# ResearchForge
 
 **Six practical, composable Agent Skills for evidence-centered research.** Built for Codex; designed around everyday research workflows rather than a particular discipline. The goal is less context loss, fewer untraceable claims, and fewer avoidable revisions.
 
