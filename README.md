@@ -13,7 +13,7 @@
 | [Research Review](skills/research-review/SKILL.md) | Reviewing a proposal or manuscript | Question-method-evidence-validation map and prioritized critique |
 | [Research Revision](skills/research-revision/SKILL.md) | Applying supervisor feedback or format-only edits | Protected-element difference audit; optional read-only DOCX snapshot |
 
-Each skill is independently installable. Only load the skill appropriate to the current task. This collection complements [Evidence Loop for Codex](https://github.com/zhangzhenmeng67-prog/evidence-loop-for-codex), which coordinates complex execution and verification. It does not replace domain methods, discipline-specific evidence standards or human scientific judgment.
+Each skill is independently installable. Only load the skill appropriate to the current task. This collection complements [Evidence Loop for Codex](https://github.com/AxiomVanguard/evidence-loop-for-codex), which coordinates complex execution and verification. It does not replace domain methods, discipline-specific evidence standards or human scientific judgment.
 
 ## Install
 

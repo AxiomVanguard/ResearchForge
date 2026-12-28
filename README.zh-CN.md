@@ -24,7 +24,7 @@
 - 使用 $research-review，判断研究问题、方法和验证是否真正支撑结论。
 - 使用 $research-revision，只按最新批注修改，保留其他正确内容、公式和数据。
 
-与 [Evidence Loop](https://github.com/zhangzhenmeng67-prog/evidence-loop-for-codex) 配合使用：Evidence Loop 负责复杂任务的执行、检查、修正闭环，六个技能负责具体科研流程。无需安装其中一个才能使用其他技能。
+与 [Evidence Loop](https://github.com/AxiomVanguard/evidence-loop-for-codex) 配合使用：Evidence Loop 负责复杂任务的执行、检查、修正闭环，六个技能负责具体科研流程。无需安装其中一个才能使用其他技能。
 
 ## 验证
 
