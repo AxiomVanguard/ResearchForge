@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Revision"
+  short_description: "Revise research files without unintended edits"
+  default_prompt: "Use $research-revision to apply the latest comments and protect unaffected content."

@@ -1,0 +1,19 @@
+name: Skill validation
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node tests/run.js
+      - if: runner.os == 'Windows'
+        shell: powershell
+        run: .\tests\word-snapshot-test.ps1

@@ -1,0 +1,44 @@
+{
+  "questions": [
+    {
+      "id": "q1",
+      "text": "Does the method reproduce the reference length?"
+    }
+  ],
+  "methods": [
+    {
+      "id": "m1",
+      "locator": "synthetic method 1"
+    }
+  ],
+  "evidence": [
+    {
+      "id": "e1",
+      "locator": "synthetic measurement table"
+    }
+  ],
+  "validations": [
+    {
+      "id": "v1",
+      "status": "pending",
+      "locator": "planned independent reference measurement"
+    }
+  ],
+  "claims": [
+    {
+      "id": "c1",
+      "text": "The method reproduces the reference length",
+      "question": "q1",
+      "methods": [
+        "m1"
+      ],
+      "evidence": [
+        "e1"
+      ],
+      "validation": [
+        "v1"
+      ],
+      "analysis": "Comparison against reference"
+    }
+  ]
+}

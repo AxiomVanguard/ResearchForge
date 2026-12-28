@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Filter"
+  short_description: "Screen research routes using evidence gates"
+  default_prompt: "Use $research-filter to screen these study routes against our hard constraints."

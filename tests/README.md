@@ -1,0 +1,9 @@
+# Validation
+
+Run `node tests/run.js` from the repository root (Node >=14). The suite invokes the actual helpers, with synthetic files in a unique temporary directory. It covers skill names and linked references; file hash/diff/missing/path traversal; hard gates and missing evidence; source quotation/hash/missing/unchecked/external records; numeric conversion, missing/extra/duplicate keys, tolerance; pending validation and dangling logic links; revision protection, removed content, canonical comparison.
+
+Windows: also run `.\tests\word-snapshot-test.ps1` in PowerShell. It creates small synthetic Word-package XML fixtures, confirms that a formatting-only run split preserves the snapshot, modifies a number and removes a comment, and checks that revision rejects those changes. Fixtures are generated locally and removed after the test.
+
+Exit codes: 0 means the declared check succeeded (or no deterministic failure was found; read unchecked statuses); 1 means relevant discrepancy, ineligible routes, or incomplete validation; 2 means malformed input. The inventory diff itself returns 0 on valid inputs even when changes/missing records are present.
+
+No test measures agent decision quality or time savings. A useful next evaluation is to run the same representative research task with and without a skill, blind-review the outputs against the same acceptance criteria, and record time, tool calls, missed errors and unnecessary changes.

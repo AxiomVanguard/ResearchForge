@@ -1,0 +1,46 @@
+{
+  "gates": [
+    {
+      "id": "access",
+      "hard": true
+    },
+    {
+      "id": "testability",
+      "hard": true
+    }
+  ],
+  "candidates": [
+    {
+      "id": "bench",
+      "checks": [
+        {
+          "gate": "access",
+          "status": "pass",
+          "reason": "Confirmed access in synthetic source",
+          "evidence": [
+            "source.txt line 2"
+          ]
+        },
+        {
+          "gate": "testability",
+          "status": "pass",
+          "reason": "Reference specimen can be measured",
+          "evidence": [
+            "source.txt line 2"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "remote",
+      "checks": [
+        {
+          "gate": "access",
+          "status": "unknown",
+          "reason": "Equipment availability not established",
+          "evidence": []
+        }
+      ]
+    }
+  ]
+}

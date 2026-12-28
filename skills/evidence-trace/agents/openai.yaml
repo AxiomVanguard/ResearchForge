@@ -1,0 +1,4 @@
+interface:
+  display_name: "Evidence Trace"
+  short_description: "Trace claims and parameters to their sources"
+  default_prompt: "Use $evidence-trace to audit each numerical parameter and its source."

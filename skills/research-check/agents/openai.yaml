@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Check"
+  short_description: "Reconcile research values across artifacts"
+  default_prompt: "Use $research-check to reconcile the manuscript and experiment outputs."

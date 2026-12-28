@@ -1,0 +1,16 @@
+{
+  "claims": [
+    {
+      "id": "specimen-length",
+      "claim": "Reference specimen is 20 mm long",
+      "status": "direct",
+      "sources": [
+        {
+          "path": "source.txt",
+          "locator": "line 2",
+          "quote": "A reference specimen is 20 mm long."
+        }
+      ]
+    }
+  ]
+}

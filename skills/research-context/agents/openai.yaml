@@ -1,0 +1,4 @@
+interface:
+  display_name: "Research Context"
+  short_description: "Resume current work with traceable decisions"
+  default_prompt: "Use $research-context to restore the active research baseline and next action."

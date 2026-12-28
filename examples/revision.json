@@ -1,0 +1,33 @@
+{
+  "before": [
+    {
+      "id": "description",
+      "kind": "text",
+      "value": "The specimen was measured."
+    },
+    {
+      "id": "length",
+      "kind": "number",
+      "value": "20 mm"
+    }
+  ],
+  "after": [
+    {
+      "id": "description",
+      "kind": "text",
+      "value": "We measured the specimen."
+    },
+    {
+      "id": "length",
+      "kind": "number",
+      "value": "21 mm"
+    }
+  ],
+  "allowed": [
+    {
+      "id": "description",
+      "operation": "change",
+      "reason": "Requested wording edit"
+    }
+  ]
+}
