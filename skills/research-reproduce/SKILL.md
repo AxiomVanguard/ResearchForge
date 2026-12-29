@@ -1,6 +1,6 @@
 ---
 name: research-reproduce
-description: Record and verify a reproducibility manifest for a research run, including explicitly selected input, code, configuration and output files, declared command and environment, and file hash comparison. Use for experiment/simulation handoff, rerun verification and artifact drift.
+description: Record and verify a reproducibility manifest for a research run, including explicitly selected input, code, configuration and output files, declared command and environment, and file hash comparison. Use for experiment/simulation handoff, rerun verification and artifact drift. Chinese triggers include 复现实验、运行记录、文件哈希。
 ---
 # Research Reproduce
 

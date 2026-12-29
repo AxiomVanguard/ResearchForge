@@ -23,3 +23,7 @@ The offline checkpoint HTML renderer is tested for escaping untrusted input, loc
 Run `node tests/audit-test.js` or `npm test`. The 15 groups exercise the public CLI and standalone audit functions. They cover typed CSV handoff, explicit units and tolerances, identifiers and repeats, conflicting provenance, unknown context, missing and unsupported files, duplicate JSON fields and keys, path and link rejection, graph validation, snapshots, and unaffected files. The link fixtures require a filesystem supporting hard links and either junctions on Windows or directory symlinks elsewhere.
 
 Run `node toolbox.js demo-audit` to reproduce the synthetic comparison, source mislabel and selective update. It uses temporary copies and removes them after the run. See the [audit contract](../skills/research-check/references/audit.md).
+
+## v0.5 compatibility and document tests
+
+The five merge groups exercise the new scoped context, origin-label, stage, graph and page controls. Run the separate six-group document suite with Python 3.10+; it generates fictional minimal OOXML and PDF fixtures, checks scientific notation, unsupported inputs, locations and read-only hashes. PDF is skipped without pypdf or pdfplumber. CI installs pypdf only for testing; the base Node.js toolbox still has no dependency. The tests do not establish exhaustive extraction or visual format preservation.

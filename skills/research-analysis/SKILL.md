@@ -1,6 +1,6 @@
 ---
 name: research-analysis
-description: Analyze prepared quantitative research results using descriptive statistics, grouped replicates, one-at-a-time parameter sensitivity or reproducible labeled scatter figures. Use when extracting numerical trends or plotting experimental and simulation data.
+description: Analyze prepared quantitative research results using descriptive statistics, grouped replicates, one-at-a-time parameter sensitivity or reproducible labeled scatter figures. Use when extracting numerical trends or plotting experimental and simulation data. Chinese triggers include 描述统计、敏感性分析、科研图表。
 ---
 # Research Analysis
 

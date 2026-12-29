@@ -1,6 +1,6 @@
 ---
 name: research-context
-description: Resume or hand off a research project across sessions or agents using the latest decisions, source artifacts, and an incremental file inventory; use for research progress recovery, context compaction, and handoff, not initial literature searches.
+description: Resume or hand off a research project across sessions or agents using the latest decisions, source artifacts, and an incremental file inventory; use for research progress recovery, context compaction, and handoff, not initial literature searches. Chinese triggers include 研究接续、交接、影响范围、文件版本。
 ---
 # Research Context
 
@@ -14,3 +14,4 @@ Recover the current research state from evidence, not from the most recent conve
 6. Store the handoff only in an authorized local/project location. Treat content as potentially confidential; do not publish it, append raw chat history, or automate monitoring by default. Update the existing handoff after meaningful changes rather than creating redundant summaries.
 
 Use an existing task tracker if one is already authoritative. Evidence Loop, if installed, handles execution/acceptance loops; this skill handles continuity and inputs.
+Use capture-graph ROOT GRAPH then impact ROOT GRAPH BASELINE with a declared graph of file and document locations. Review affected nodes before running any commands. See [directed impact](references/graph.md).

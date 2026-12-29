@@ -1,6 +1,6 @@
 ---
 name: research-filter
-description: Compare and iteratively screen research questions, hypotheses, methods, or experimental designs using explicit evidence-grounded gates and user constraints; use when deciding which research route is worth pursuing.
+description: Compare and iteratively screen research questions, hypotheses, methods, or experimental designs using explicit evidence-grounded gates and user constraints; use when deciding which research route is worth pursuing. Chinese triggers include 研究选题、方案筛选、可行性。
 ---
 # Research Filter
 

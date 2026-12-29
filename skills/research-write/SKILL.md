@@ -1,6 +1,6 @@
 ---
 name: research-write
-description: Draft or restructure research manuscripts, reports, abstracts and responses around a contribution-led argument using verified claim packets, source locators and warranted qualifiers; separate observations, derivations, literature and assumptions. Use for writing from available evidence or targeted feedback, not inventing findings.
+description: Draft or restructure research manuscripts, reports, abstracts and responses around a contribution-led argument using verified claim packets, source locators and warranted qualifiers; separate observations, derivations, literature and assumptions. Use for writing from available evidence or targeted feedback, not inventing findings. Chinese triggers include 论文写作、论点、章节组织。
 ---
 # Research Write
 

@@ -1,6 +1,6 @@
 ---
 name: research-mode
-description: Orchestrate multi-stage research tasks across evidence gathering, study design, data validation, analysis, writing, verification and resumable handoffs; choose a suitable playbook, route to available specialist skills, and track observable completion criteria. Use for complex end-to-end research, not routine single-step requests.
+description: Orchestrate multi-stage research tasks across evidence gathering, study design, data validation, analysis, writing, verification and resumable handoffs; choose a suitable playbook, route to available specialist skills, and track observable completion criteria. Use for complex end-to-end research, not routine single-step requests. Chinese triggers include 复杂科研任务、阶段计划、中断恢复。
 ---
 # Research Mode
 

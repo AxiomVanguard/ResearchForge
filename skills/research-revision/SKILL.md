@@ -1,6 +1,6 @@
 ---
 name: research-revision
-description: Apply scoped manuscript, report, slide or research document revisions while protecting unaffected text, numerical results, formulas, citations and comments; use for supervisor comments, format-only changes and controlled scientific edits.
+description: Apply scoped manuscript, report, slide or research document revisions while protecting unaffected text, numerical results, formulas, citations and comments; use for supervisor comments, format-only changes and controlled scientific edits. Chinese triggers include 论文修改、保护原稿、只改指定页。
 ---
 # Research Revision
 
@@ -14,3 +14,4 @@ Change only the requested parts of the latest authorized document. Preserve scie
 6. Report what changed, verification and any unavoidable limitations. Open the resulting file to verify it is usable. Fix detected regressions and rerun checks before delivery; never silently replace or destroy the original.
 
 Use Research Check for scientific agreement across documents. This skill protects the revision boundary, not scientific truth.
+For optional Python read-only PPTX/DOCX object inventories and bounded page permissions use [document snapshots](references/documents.md). The inventory does not guarantee preservation of all rendering, style, animation, embedded objects or page layout; visually review protected outputs.

@@ -1,6 +1,6 @@
 ---
 name: research-review
-description: Audit the logical chain of a research proposal, experiment, computational study or manuscript from question through method, evidence, validation and conclusion; use for reviewer-style critique and identifying consequential gaps.
+description: Audit the logical chain of a research proposal, experiment, computational study or manuscript from question through method, evidence, validation and conclusion; use for reviewer-style critique and identifying consequential gaps. Chinese triggers include 研究逻辑、审稿、验证闭环。
 ---
 # Research Review
 

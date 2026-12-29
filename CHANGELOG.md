@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.5.0 — Document extraction and contextual controls
+
+- Optional Python document readers and OOXML object snapshots; numeric extraction supports scientific notation and thousands separators. PDF text extraction needs a local optional library.
+- Adds structured context comparison, source-label checking, specimen-stage counting, declared file dependency graphs and protected revision anchors without replacing the v0.4 audit.
+- Generalized from local user feedback; all public examples are synthetic. No automatic upload, sync or file modification.
+
 ## v0.4.0 — Scoped document and result audits
 
 - Adds `audit find` for explicit local text searches and `audit run` for typed source and document records. Reports missing records, context conflicts, origin conflicts and unsupported inputs separately.

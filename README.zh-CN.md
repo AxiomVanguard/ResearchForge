@@ -65,6 +65,15 @@ node toolbox.js audit run examples/audit plan.json
 
 PDF、DOCX 和 PPTX 会列为未支持的格式。正文语义、图片、来源真实性和样品独立性仍需人工核实。只选择已经确认可以读取的文件。
 
+## 跨格式提取与科研核查（v0.5.0）
+
+新增可选 Python 3.10+ 辅助脚本：从明确选定的 Word、PPT、Excel、PDF 文本层、HTML、CSV 和文本文件提取候选内容与定位，支持科学计数法、千分位；PDF 需要本地 pypdf 或 pdfplumber，不识别扫描图片，也不计算公式。通过 RESEARCHFORGE_PYTHON 指定已有解释器。原有 Node.js 审计功能继续可用。
+
+    node toolbox.js extract scan ROOT "pulse|duration" note.docx report.pptx
+    node toolbox.js doc-snapshot before.pptx
+
+同时增强按工况核查、数据来源标记、试件与阶段统计、引用影响范围和限定修改对象。提取结果仍需确认原文语义；文件位置不是完整引用验证，样品编号数量不证明试件独立性，文档快照不替代版式检查。见[提取规则](skills/research-check/references/documents.md)与[保护修改](skills/research-revision/references/documents.md)。
+
 ## 安装进 Codex
 
 新版功能放在 `research-check` 中，仍然是 13 项技能。可在新的目录试装这一项。Windows 用 `./install.ps1 -Destination ./preview-skills -Skills research-check`，其他平台用 `sh install.sh ./preview-skills research-check`。已经安装旧版的用户可以先比较两份目录，保留自己的修改。直接运行工具箱无需安装。

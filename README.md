@@ -72,6 +72,15 @@ The [fictional beacon example](examples/audit/plan.json) checks six reported val
 
 Use `find` with a reviewed list of local UTF-8 files. It reports literal hit locations only. Use `run` for JSON records or explicitly marked lines in Markdown and TXT documents. It checks context and origin before numeric comparison. Supply a prior report as a third argument after ROOT and PLAN to see file changes and downstream impact. Read the [input contract and limits](skills/research-check/references/audit.md) before selecting files. The tool flags unsupported formats including PDF, DOCX and PPTX. Review prose, figures, source authenticity and experimental independence separately.
 
+## Document extraction and contextual controls (v0.5.0)
+
+The optional Python 3.10+ helpers add candidate extraction from DOCX, PPTX, XLSX, PDF text, HTML and CSV, plus object snapshots for scoped DOCX/PPTX revisions. PDF needs pypdf or pdfplumber installed locally; no OCR or formula evaluation. Configure RESEARCHFORGE_PYTHON if needed. Scientific notation is supported. Use a reviewed file list and regex recipe, and check the actual excerpts.
+
+    node toolbox.js extract scan ROOT "pulse|duration" note.docx report.pptx
+    node toolbox.js doc-snapshot before.pptx
+
+See [extraction limits](skills/research-check/references/documents.md) and [snapshot limits](skills/research-revision/references/documents.md). check supports context comparison; data has optional [source labels](skills/research-data/references/provenance.md), design steps counts [specimen IDs and stages](skills/research-design/references/steps.md), and context impact uses [declared graph edges](skills/research-context/references/graph.md). The v0.4 audit is retained. These checks do not prove a sample's independence or an origin label's authenticity.
+
 ## Install Codex skills
 
 The audit ships inside `research-check`. There are still 13 skills. To try only this version in a fresh directory, use `./install.ps1 -Destination ./preview-skills -Skills research-check` or `sh install.sh ./preview-skills research-check`. If you already have a copy, compare the directories and preserve local edits before changing your setup. You can also run the CLI directly without installing.

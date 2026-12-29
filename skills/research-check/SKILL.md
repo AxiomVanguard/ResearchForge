@@ -1,6 +1,6 @@
 ---
 name: research-check
-description: Audit consistency of research results across data, scripts, manuscripts, tables, figures, presentations and reports by matching comparable quantities to authoritative artifacts; use to detect stale versions, mismatched values, units or conditions.
+description: Audit consistency of research results across data, scripts, manuscripts, tables, figures, presentations and reports by matching comparable quantities to authoritative artifacts; use to detect stale versions, mismatched values, units or conditions. Chinese triggers include 核对参数、数值一致性、工况版本、关联文档。
 ---
 # Research Check
 
@@ -20,3 +20,5 @@ Use the [scoped audit contract](references/audit.md) when several files share re
 Check the source declarations against original evidence. Keep planned, simulated and measured results separate. Report distinct sample IDs, stages and repeated readings separately. Verify physical independence from the design. Inspect inaccessible files, unmarked prose and figures manually. Follow changed dependencies through the impact list and review the results before accepting a new snapshot.
 
 Use Evidence Trace for provenance and Research Revision for protected modifications if installed.
+## Optional document extraction
+For explicitly selected local DOCX, PPTX, XLSX, PDF (text layer), HTML, CSV, Markdown and TXT use [document extraction](references/documents.md). It returns candidate segments and locations, not proven semantic matches. Review source context before using audit run. Never upload extraction reports automatically. The check command accepts context fields; the existing scoped audit remains available.

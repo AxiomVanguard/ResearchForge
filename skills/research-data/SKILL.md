@@ -1,6 +1,6 @@
 ---
 name: research-data
-description: Profile, validate and prepare tabular research data from experiments, observations or simulation exports with explicit column schemas, missing-value rules, unique sample keys and range constraints. Use before numerical analysis or merging datasets.
+description: Profile, validate and prepare tabular research data from experiments, observations or simulation exports with explicit column schemas, missing-value rules, unique sample keys and range constraints. Use before numerical analysis or merging datasets. Chinese triggers include 数据清洗、来源隔离、缺失值、重复记录。
 ---
 # Research Data
 
@@ -11,3 +11,4 @@ description: Profile, validate and prepare tabular research data from experiment
 5. Record raw/derived locations, column definitions, units, accepted transformations, remaining gaps and counts. For paired comparisons preserve the matching key and confirm equivalent conditions.
 
 The helper validates declared rules and emits typed records only if all required fields and keys pass. It does not infer physical constraints, perform imputation or establish measurement validity.
+For optional origin-label and sample bookkeeping use the [provenance extension](references/provenance.md). Treat matching known values as suspicious candidates, not proof of mislabeling; verify the original records.

@@ -16,6 +16,8 @@ for name do
       [ -f "$src/$name/scripts/$helper.js" ] || { echo "Missing research-check helper: $helper" >&2; exit 1; }
     done
   fi
+  if [ "$name" = research-check ]; then [ -f "$src/$name/scripts/extract.py" ] || exit 1; fi
+  if [ "$name" = research-revision ]; then [ -f "$src/$name/scripts/doc-snapshot.py" ] || exit 1; fi
   [ ! -e "$dest/$name" ] && [ ! -L "$dest/$name" ] || { echo "Refusing to overwrite $name" >&2; exit 1; }
 done
 mkdir -p "$dest"

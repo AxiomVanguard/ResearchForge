@@ -1,6 +1,6 @@
 ---
 name: evidence-trace
-description: Trace research claims, input parameters, equations and numerical values back to primary artifacts or literature; audit whether source locations and applicability actually support the exact claim, rather than merely formatting citations.
+description: Trace research claims, input parameters, equations and numerical values back to primary artifacts or literature; audit whether source locations and applicability actually support the exact claim, rather than merely formatting citations. Chinese triggers include 证据溯源、文献出处、参数依据。
 ---
 # Evidence Trace
 

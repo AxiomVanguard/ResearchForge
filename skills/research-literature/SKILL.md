@@ -1,6 +1,6 @@
 ---
 name: research-literature
-description: Build and reconcile a literature corpus, screen search results, deduplicate exported reference records and audit citation keys against the bibliography. Use for systematic search logs, local bibliography queries, missing references and DOI metadata conflicts.
+description: Build and reconcile a literature corpus, screen search results, deduplicate exported reference records and audit citation keys against the bibliography. Use for systematic search logs, local bibliography queries, missing references and DOI metadata conflicts. Chinese triggers include 文献检索、参考文献、引用核验。
 ---
 # Research Literature
 
