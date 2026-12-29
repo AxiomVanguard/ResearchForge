@@ -28,6 +28,22 @@
 
 **Two ways to use it:** natural-language workflow skills in Codex, or deterministic local commands without an AI model. Each skill includes its own independent helper. An ordinary task only loads the relevant skill, not the entire toolbox.
 
+## Research Doctor: the first five minutes
+
+![Two synthetic research-quality reports](docs/assets/doctor.svg)
+
+Start with one command in the downloaded repository (Node.js 14+, no npm installation or AI API key):
+
+    node toolbox.js doctor-demo doctor-demo-output
+
+Open the generated clean-report.html and faulty-report.html. The original fictional color-sensor study has ten declared gates; four seeded problems affect only their respective gates. The report exposes exact findings and blocked prerequisites rather than producing a misleading overall score.
+
+    node toolbox.js doctor list
+    node toolbox.js doctor run ROOT doctor.json
+    node toolbox.js doctor-eval
+
+The Doctor runs eleven fixed local adapters: numerical/linked record checks, data, evidence, literature, review, revision, reproduction, design, writing, and optional Python extraction. Use a user-reviewed allowlist and explicit plan. No arbitrary commands, directory crawling, data upload or changes to original inputs. The synthetic fault-isolation evaluation exercises twelve independently planted faults and checks unaffected gates too. It is not a model-performance benchmark. See the [Doctor contract and limits](skills/research-mode/references/doctor.md).
+
 ## Research Mode: one entry point for complex research
 
 Instead of choosing skills one by one, use `$research-mode` with a goal, allowed scope and observable acceptance conditions. The coordinator chooses among **12 research playbooks with 60 specific steps**, from question selection to writing and reproducibility, and follows 12 documented operating principles. Each route recommends the appropriate installed skill or a manual/domain-specific fallback. It does not impose extra tasks or execute external actions without authorization.
@@ -135,7 +151,7 @@ Complementary: [Evidence Loop for Codex](https://github.com/AxiomVanguard/eviden
 npm test
 ```
 
-The suite includes 15 linked-audit groups alongside 19 original and 15 toolbox groups. The Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
+The suite includes the original, toolbox, Research Mode, linked-audit, merge and Doctor regression groups. Run the optional document tests separately with Python 3.10+. The Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
 
 **Scope:** local reference search is not internet-wide literature search; the skill can use scholarly search tools available to the agent. A DOI format check is not registry verification. Descriptive statistics and one-at-a-time sensitivity do not establish causation, inference, or scientific validity. Hash verification does not prove that a command ran. Model behavior and time savings are not yet benchmarked.
 

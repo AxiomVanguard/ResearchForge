@@ -2,6 +2,7 @@
 'use strict';
 const path=require('path'),cp=require('child_process');
 const tools={
+  doctor:['research-mode','doctor','list | run ROOT PLAN.json | report REPORT.json'],
   mode:['research-mode','mode','list | plan TASK | assess PLAN CHECKPOINT | invalidate PLAN CHECKPOINT CHANGES | report PLAN CHECKPOINT'],
   design:['research-design','design','matrix SPEC | audit SPEC RUNS | steps CONFIG RECORDS'],
   write:['research-write','write','packet CLAIM_PACKET'],
@@ -23,11 +24,18 @@ function help(){
   for(const [name,[,,usage]] of Object.entries(tools))console.log('  '+name.padEnd(12)+usage);
   console.log('  extract      scan ROOT REGEX FILE... | audit ROOT SPEC.json (optional Python)');
   console.log('  doc-snapshot DOCUMENT (optional Python)');
+  console.log('  doctor-demo  Generate a fictional healthy/failed project and HTML reports');
+  console.log('  doctor-eval  Run the independent synthetic fault-isolation suite');
   console.log('  demo-audit   Run the synthetic linked-record audit');
   console.log('  demo         Run the synthetic end-to-end research case');
   console.log('  help         Show this guide\nInputs remain read-only; use shell redirection to save JSON or SVG outputs.\nExit: 0 completed, 1 reported findings (command dependent), 2 invalid input.');
 }
 if(!cmd||cmd==='help'||cmd==='--help'||cmd==='-h')help();
+else if(cmd==='doctor-demo'||cmd==='doctor-eval'){
+  const script=path.join(__dirname,'examples','doctor','demo.js');
+  const r=cp.spawnSync(process.execPath,[script,cmd==='doctor-demo'?'demo':'eval',...args],{stdio:'inherit'});
+  process.exitCode=r.status===null?2:r.status;
+}
 else if(cmd==='extract'||cmd==='doc-snapshot'){
   const script=cmd==='extract'?path.join(__dirname,'skills','research-check','scripts','extract.py'):path.join(__dirname,'skills','research-revision','scripts','doc-snapshot.py');
   const bin=process.env.RESEARCHFORGE_PYTHON||(process.platform==='win32'?'python':'python3');

@@ -26,4 +26,8 @@ Run `node toolbox.js demo-audit` to reproduce the synthetic comparison, source m
 
 ## v0.5 compatibility and document tests
 
-The five merge groups exercise the new scoped context, origin-label, stage, graph and page controls. Run the separate six-group document suite with Python 3.10+; it generates fictional minimal OOXML and PDF fixtures, checks scientific notation, unsupported inputs, locations and read-only hashes. PDF is skipped without pypdf or pdfplumber. CI installs pypdf only for testing; the base Node.js toolbox still has no dependency. The tests do not establish exhaustive extraction or visual format preservation.
+The five merge groups exercise the new scoped context, origin-label, stage, graph and page controls. Run the separate document suite with Python 3.10+; it generates fictional minimal OOXML and PDF fixtures, checks scientific notation, unsupported inputs, locations and read-only hashes. PDF is skipped without pypdf or pdfplumber. CI installs pypdf only for testing; the base Node.js toolbox still has no dependency. The tests do not establish exhaustive extraction or visual format preservation.
+
+## v0.6 Research Doctor
+
+The Doctor suite tests a clean baseline and twelve independent planted faults, dependency blocking, explicit nested input allowlists, path/hard-link rejection, missing installed helpers, unresolved evidence, HTML escaping and optional runtime failure. It checks unchanged input hashes. These are project-authored deterministic synthetic evaluations, not independent scientific validity or model-efficiency tests. Run node toolbox.js doctor-eval or node tests/doctor-test.js.

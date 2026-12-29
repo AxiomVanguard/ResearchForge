@@ -81,3 +81,14 @@ with tempfile.TemporaryDirectory(prefix='rf-docs-') as temp:
         assert invoke(0,'extract','scan',root,'Sensor','note.pdf')['matches'][0]['locator'].startswith('page1#')
         print('PASS document 6 optional PDF text layer')
     else:print('SKIP document 6 PDF: optional dependency unavailable')
+
+    # Exercise the optional extraction adapter through the unified Doctor, not just directly.
+    put('doctor-note.txt','Sensor reference 1.2e-3 mm')
+    recipe={'files':['doctor-note.txt'],'parameters':[{'id':'sensor','subjectPattern':'Sensor','requiredIn':['doctor-note.txt'],'units':['mm'],'datums':[{'datum':'reference','key':'a','pattern':'reference','expected':.0012,'unit':'mm'}]}]}
+    put('doctor-spec.json',json.dumps(recipe))
+    doctor={'version':1,'title':'Synthetic optional extraction','files':['doctor-note.txt','doctor-spec.json'],'checks':[{'id':'doc','kind':'extraction','inputs':{'spec':'doctor-spec.json'}}]}
+    put('doctor-plan.json',json.dumps(doctor))
+    assert invoke(0,'doctor','run',root,'doctor-plan.json')['checks'][0]['status']=='passed'
+    doctor['files'].remove('doctor-note.txt');put('doctor-plan.json',json.dumps(doctor))
+    invoke(2,'doctor','run',root,'doctor-plan.json')
+    print('PASS document 7 Doctor extraction adapter and nested allowlist')

@@ -24,6 +24,16 @@
 | 写作质控 | research-revision | 按反馈修改并检查保护项，支持可选 Word 内容快照 |
 | 结果复现 | research-reproduce | 记录输入、配置、代码和输出哈希，检查文件漂移 |
 
+## 科研质检台 Research Doctor：五分钟上手
+
+![同一虚构案例的健康版与错误版](docs/assets/doctor.svg)
+
+    node toolbox.js doctor-demo doctor-demo-output
+
+解压项目后，使用 Node.js 14+ 运行命令并打开新目录中的 clean-report.html 和 faulty-report.html。无需 AI 模型、API 密钥或安装 npm 依赖。健康版十项核查通过，错误版故意写入四类问题，报告逐项定位。也可以用 doctor list、doctor run ROOT doctor.json 和 doctor-eval 运行固定的核查助手与独立合成测试。
+
+质检台将数值与文档核对、数据、来源、文献、逻辑、改稿、文件哈希、设计、写作和可选提取能力统一在同一个明确计划中。缺失或未核实的关键证据会阻塞相关下游，其他独立检查仍可执行。只读取用户确认的文件，不执行计划中的任意指令、不上传资料、不改原文件。12 个独立植入错误案例用于验证对应检查，不代表 AI 效率或真实课题准确率。详见[输入与输出约定](skills/research-mode/references/doctor.md)。
+
 ## Research Mode｜科研总控模式
 
 不用自己挑十几个技能。对较复杂的任务，向 Codex 输入 `$research-mode` 和你的具体目标，模式会选择最合适的流程，按需要组合已有技能。当前包含 **12 套科研流程、60 个具体步骤、12 条科研原则**，覆盖研究选题、文献综述、参数溯源、实验设计、数据校验、分析与图表、模型验证、论文撰写、批注修订、结果审计、断点恢复和复现记录。

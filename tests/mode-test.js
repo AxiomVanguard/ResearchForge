@@ -19,7 +19,7 @@ try{
     assert(body.startsWith('---\nname: '+name+'\ndescription: '));
     assert(fs.readFileSync(path.join(p,'agents/openai.yaml'),'utf8').includes('$'+name));
     for(const m of body.matchAll(/\[[^\]]+\]\((references\/[^)]+)\)/g))assert(fs.statSync(path.join(p,m[1])).isFile());
-    const script=fs.readdirSync(path.join(p,'scripts')).find(x=>x.endsWith('.js'));assert.strictEqual(cp.spawnSync(process.execPath,[path.join(p,'scripts',script)],{encoding:'utf8'}).status,2);
+    const script={ 'research-mode':'mode.js','research-design':'design.js','research-write':'write.js' }[name];assert.strictEqual(cp.spawnSync(process.execPath,[path.join(p,'scripts',script)],{encoding:'utf8'}).status,2);
   });
   test('all twelve routes emit a valid dependency plan, exact constraints and fallback',()=>{
     const c=cli(['mode','list']);assert.strictEqual(c.workflows.length,12);assert.strictEqual(c.workflows.reduce((s,w)=>s+w.steps,0),60);

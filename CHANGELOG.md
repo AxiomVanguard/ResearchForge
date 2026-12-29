@@ -1,5 +1,11 @@
 # Changelog
 
+## v0.6.0 — Research Doctor
+
+- Unified local quality gate using eleven fixed specialist check adapters, bounded explicit input snapshots, dependency gating and offline HTML/JSON reports.
+- Original synthetic clean/broken demo and twelve independent seeded fault-isolation cases; no AI performance claim.
+- Preserves all 13 independent skills, existing v0.5 commands, and optional document helpers. Adds a five-minute onboarding workflow and a generated diagram.
+
 ## v0.5.0 — Document extraction and contextual controls
 
 - Optional Python document readers and OOXML object snapshots; numeric extraction supports scientific notation and thousands separators. PDF text extraction needs a local optional library.

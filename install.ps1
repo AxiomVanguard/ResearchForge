@@ -22,6 +22,7 @@ foreach ($name in $Skills) {
     }
     if ($name -eq "research-check" -and -not (Test-Path -LiteralPath (Join-Path $source "$name/scripts/extract.py") -PathType Leaf)) { throw "Missing optional extractor" }
     if ($name -eq "research-revision" -and -not (Test-Path -LiteralPath (Join-Path $source "$name/scripts/doc-snapshot.py") -PathType Leaf)) { throw "Missing optional document snapshot" }
+    if ($name -eq "research-mode") { foreach ($helper in @("doctor.js","doctor-scope.js")) { if (-not (Test-Path -LiteralPath (Join-Path $source "$name/scripts/$helper") -PathType Leaf)) { throw "Missing Doctor helper: $helper" } } }
     $target = Join-Path $Destination $name
     if (Test-Path -LiteralPath $target) { throw "Refusing to overwrite existing skill: $name" }
     # A broken symbolic link may be excluded by Test-Path.

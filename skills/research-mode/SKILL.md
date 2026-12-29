@@ -14,3 +14,7 @@ A coordinator for a research task, not a new scientific method or an autonomous 
 6. Finish with verified deliverables, the checks actually performed (with locators), limitations, and explicit next steps for unresolved issues. Never announce success solely because the checklist structurally passes.
 
 If Evidence Loop is installed, it can help execute and verify a selected step; it is optional. Research Mode itself does not execute commands from a plan, resume old chats, bypass quota/permissions, or guarantee invocation.
+
+## Research Doctor
+
+When the user needs an audit of several deliverables before submission or after changes, use the [Research Doctor contract](references/doctor.md). Prepare a user-reviewed, explicitly scoped plan. Run node scripts/doctor.js run ROOT PLAN.json and review its JSON or HTML report. The fixed registry integrates installed specialist helpers and exposes blocked prerequisites; it never runs arbitrary commands from the plan. Missing evidence, incomplete coverage, or scientific uncertainty stay unresolved. Inspect actual sources and ask for human judgment when necessary.
