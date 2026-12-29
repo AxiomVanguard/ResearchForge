@@ -8,6 +8,8 @@
 
 [快速体验](#快速体验) · [科研质检台](#科研质检台-research-doctor) · [技能总览](#13-项科研技能) · [安装](#安装进-codex) · [测试说明](tests/README.md) · [版本记录](CHANGELOG.md) · [English](README.md)
 
+**64 秒产品宣传片：** [观看 / 下载 MP4](https://github.com/AxiomVanguard/ResearchForge/releases/download/v0.6.0/ResearchForge_v0.6_Product_Film_CN.mp4)。动效介绍 13 项技能和科研质检台，图形均为示意。
+
 ## 为什么使用 ResearchForge？
 
 | 有依据地规划 | 发现科研错误 | 保留进度与复现记录 |

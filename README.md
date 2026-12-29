@@ -8,6 +8,8 @@
 
 [Quick start](#quick-start) · [Research Doctor](#research-doctor) · [Skill catalog](#explore-the-13-skills) · [Install](#install-codex-skills) · [Validation](tests/README.md) · [Changelog](CHANGELOG.md) · [中文](README.zh-CN.md)
 
+**Product film (64s, Chinese):** [Watch / download MP4](https://github.com/AxiomVanguard/ResearchForge/releases/download/v0.6.0/ResearchForge_v0.6_Product_Film_CN.mp4). Motion graphics introduce all 13 skills and Research Doctor; all illustrations are conceptual.
+
 ## Why ResearchForge?
 
 | Plan with evidence | Catch discrepancies | Resume and reproduce |
