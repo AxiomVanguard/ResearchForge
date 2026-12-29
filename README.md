@@ -1,42 +1,40 @@
 # ResearchForge
 
-[![Release](https://img.shields.io/github/v/release/AxiomVanguard/ResearchForge?color=176B87&label=release)](https://github.com/AxiomVanguard/ResearchForge/releases/latest) [![CI](https://github.com/AxiomVanguard/ResearchForge/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/AxiomVanguard/ResearchForge/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/skills-13-237f7c)](skills/) [![Playbooks](https://img.shields.io/badge/playbooks-12-375e97)](skills/research-mode/references/routing.md) [![Node](https://img.shields.io/badge/Node.js-14%2B-397a3b)](package.json) [![License](https://img.shields.io/badge/license-MIT-7f64a5)](LICENSE)
+![ResearchForge | Evidence-first research workflows](docs/assets/researchforge-banner.png)
 
-![ResearchForge architecture: research mode and five modules](docs/assets/researchforge.svg)
+[![Release](https://img.shields.io/github/v/release/AxiomVanguard/ResearchForge?color=176B87&label=release)](https://github.com/AxiomVanguard/ResearchForge/releases/latest) [![CI](https://github.com/AxiomVanguard/ResearchForge/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/AxiomVanguard/ResearchForge/actions/workflows/validate.yml) [![Skills](https://img.shields.io/badge/skills-13-237f7c)](skills/) [![Playbooks](https://img.shields.io/badge/playbooks-12-375e97)](skills/research-mode/references/routing.md) [![Node](https://img.shields.io/badge/Node.js-14%2B-397a3b)](package.json) [![License](https://img.shields.io/badge/license-MIT-7f64a5)](LICENSE) [![Local-first](https://img.shields.io/badge/local--first-no%20API%20key-157a76)](skills/research-mode/references/doctor.md)
 
-**From research question to reproducible result.** A local-first toolbox of thirteen independent Agent Skills and executable checks for Codex, built for day-to-day research rather than one field or application.
+**Turn an AI-assisted research workflow into a traceable, verifiable process.** ResearchForge combines independent Agent Skills, resumable research playbooks and executable quality gates, from the first research question to the final report.
 
-[中文说明](README.zh-CN.md) · [Walkthrough](examples/toolbox/README.md) · [Validation](tests/README.md) · [Changelog](CHANGELOG.md) · MIT License
+[Quick start](#quick-start) · [Research Doctor](#research-doctor) · [Skill catalog](#explore-the-13-skills) · [Install](#install-codex-skills) · [Validation](tests/README.md) · [Changelog](CHANGELOG.md) · [中文](README.zh-CN.md)
 
-### Research Mode + five research modules
+## Why ResearchForge?
 
-| Module | Skill | Executable command / output |
+| Plan with evidence | Catch discrepancies | Resume and reproduce |
 |---|---|---|
-| Coordination | [Research Mode](skills/research-mode/SKILL.md) | `mode` — route the task, plan gates, resume and invalidate affected work |
-| Research planning | [Research Design](skills/research-design/SKILL.md) | `design` — controlled condition matrix and recorded-run coverage audit |
-| Writing & QA | [Research Write](skills/research-write/SKILL.md) | `write` — claim-to-section writing packet and unsupported-claim holds |
-| Research planning | [Research Context](skills/research-context/SKILL.md) | `context` — scope handoff, allowlisted file inventory and incremental diff |
-| Research planning | [Research Filter](skills/research-filter/SKILL.md) | `filter` — evidence-backed eligibility gates |
-| Literature | [Research Literature](skills/research-literature/SKILL.md) | `literature` — search exported bibliography, detect duplicate/conflicting DOI and unresolved citation keys |
-| Literature | [Evidence Trace](skills/evidence-trace/SKILL.md) | `trace` — claim/source register, quote/hash check |
-| Data & analysis | [Research Data](skills/research-data/SKILL.md) | `data` — typed CSV validation, missing/range/duplicate-key checks, derived JSON |
-| Data & analysis | [Research Analysis](skills/research-analysis/SKILL.md) | `analysis` — grouped descriptive stats, OAT sensitivity, SVG scatter |
-| Writing & QA | [Research Check](skills/research-check/SKILL.md) | `check` for value and unit checks, `audit` for linked files, context, origin, repeats and change impact |
-| Writing & QA | [Research Review](skills/research-review/SKILL.md) | `review` — question–method–evidence–validation map |
-| Writing & QA | [Research Revision](skills/research-revision/SKILL.md) | `revision` — protected elements; optional read-only Word snapshot |
-| Reproducibility | [Research Reproduce](skills/research-reproduce/SKILL.md) | `reproduce` — explicit run manifest and SHA-256 drift detection |
+| Break a research objective into reviewable steps, with explicit evidence and acceptance criteria. | Audit reported values, citations, sample identifiers and document changes against reviewed inputs. | Save verified checkpoints, detect changed inputs and revisit only affected downstream work. |
 
-**Two ways to use it:** natural-language workflow skills in Codex, or deterministic local commands without an AI model. Each skill includes its own independent helper. An ordinary task only loads the relevant skill, not the entire toolbox.
+**Two complementary layers:** use Agent Skills to guide Codex through research tasks; use deterministic local tools to check concrete artifacts. Research Doctor coordinates eleven fixed check adapters in a single read-only audit.
 
-## Research Doctor: the first five minutes
+## Quick start
+
+**Try it without installing any skills.** Download the [latest release](https://github.com/AxiomVanguard/ResearchForge/releases/latest) or clone the repository, and run with Node.js 14+:
+
+```sh
+node toolbox.js doctor-demo doctor-demo-output
+```
+
+Open the two generated HTML reports. No model, API key or npm dependencies are needed for this demo.
+
+For agent-guided research, [install the skills](#install-codex-skills), then ask Codex:
+
+> Use $research-mode to plan this research task, check the evidence and preserve verified checkpoints. Use Research Doctor to audit the approved files before I finalize the report.
+
+## Research Doctor
 
 ![Two synthetic research-quality reports](docs/assets/doctor.svg)
 
-Start with one command in the downloaded repository (Node.js 14+, no npm installation or AI API key):
-
-    node toolbox.js doctor-demo doctor-demo-output
-
-Open the generated clean-report.html and faulty-report.html. The original fictional color-sensor study has ten declared gates; four seeded problems affect only their respective gates. The report exposes exact findings and blocked prerequisites rather than producing a misleading overall score.
+Compare the generated **clean-report.html** and **faulty-report.html**. The original fictional color-sensor study has ten declared gates; four seeded problems affect only their respective gates. The report exposes exact findings and blocked prerequisites rather than producing a misleading overall score.
 
     node toolbox.js doctor list
     node toolbox.js doctor run ROOT doctor.json
@@ -59,7 +57,9 @@ node examples/mode/demo.js mode-output
 
 The synthetic [interruption recovery demo](examples/mode/README.md) exercises the plan/checkpoint, corrects only a stale report value, preserves an unresolved conversion note and detects downstream invalidation. It also demonstrates experimental design matrix coverage and writing-packet claim holds. This is a deterministic process simulation, not an AI behavior benchmark. Open the generated **dashboard-before.html** and **dashboard-after.html** for interactive, offline checkpoint reports. You can render your own authorized local checkpoint with `node toolbox.js mode report plan.json checkpoint.json > checkpoint.html`. Its evidence locations are local; do not upload private reports.
 
-## Try the toolbox in one minute
+![ResearchForge modular architecture](docs/assets/researchforge.svg)
+
+## Run individual tools
 
 Clone/download the repository; install Node.js 14+ if needed. No npm install, package dependencies, API keys, or network access required for local commands.
 
@@ -76,7 +76,7 @@ node toolbox.js demo demo-output
 
 The synthetic case exercises all ten tools, catches an unresolved citation, invalid/duplicate data, a stale manuscript value, pending validation and changed output bytes. Every expected finding is tested. See the [walkthrough](examples/toolbox/README.md) for specific commands, inputs and outputs.
 
-## Audit linked documents (v0.4.0)
+## Audit linked documents
 
 ~~~sh
 node toolbox.js demo-audit
@@ -88,7 +88,7 @@ The [fictional beacon example](examples/audit/plan.json) checks six reported val
 
 Use `find` with a reviewed list of local UTF-8 files. It reports literal hit locations only. Use `run` for JSON records or explicitly marked lines in Markdown and TXT documents. It checks context and origin before numeric comparison. Supply a prior report as a third argument after ROOT and PLAN to see file changes and downstream impact. Read the [input contract and limits](skills/research-check/references/audit.md) before selecting files. The tool flags unsupported formats including PDF, DOCX and PPTX. Review prose, figures, source authenticity and experimental independence separately.
 
-## Document extraction and contextual controls (v0.5.0)
+## Extract and compare documents
 
 The optional Python 3.10+ helpers add candidate extraction from DOCX, PPTX, XLSX, PDF text, HTML and CSV, plus object snapshots for scoped DOCX/PPTX revisions. PDF needs pypdf or pdfplumber installed locally; no OCR or formula evaluation. Configure RESEARCHFORGE_PYTHON if needed. Scientific notation is supported. Use a reviewed file list and regex recipe, and check the actual excerpts.
 
@@ -97,39 +97,46 @@ The optional Python 3.10+ helpers add candidate extraction from DOCX, PPTX, XLSX
 
 See [extraction limits](skills/research-check/references/documents.md) and [snapshot limits](skills/research-revision/references/documents.md). check supports context comparison; data has optional [source labels](skills/research-data/references/provenance.md), design steps counts [specimen IDs and stages](skills/research-design/references/steps.md), and context impact uses [declared graph edges](skills/research-context/references/graph.md). The v0.4 audit is retained. These checks do not prove a sample's independence or an origin label's authenticity.
 
+## Explore the 13 skills
+
+| Module | Skill | Executable command / output |
+|---|---|---|
+| Coordination | [Research Mode](skills/research-mode/SKILL.md) | `mode` — route the task, plan gates, resume and invalidate affected work |
+| Research planning | [Research Design](skills/research-design/SKILL.md) | `design` — controlled condition matrix and recorded-run coverage audit |
+| Writing & QA | [Research Write](skills/research-write/SKILL.md) | `write` — claim-to-section writing packet and unsupported-claim holds |
+| Research planning | [Research Context](skills/research-context/SKILL.md) | `context` — scope handoff, allowlisted file inventory and incremental diff |
+| Research planning | [Research Filter](skills/research-filter/SKILL.md) | `filter` — evidence-backed eligibility gates |
+| Literature | [Research Literature](skills/research-literature/SKILL.md) | `literature` — search exported bibliography, detect duplicate/conflicting DOI and unresolved citation keys |
+| Literature | [Evidence Trace](skills/evidence-trace/SKILL.md) | `trace` — claim/source register, quote/hash check |
+| Data & analysis | [Research Data](skills/research-data/SKILL.md) | `data` — typed CSV validation, missing/range/duplicate-key checks, derived JSON |
+| Data & analysis | [Research Analysis](skills/research-analysis/SKILL.md) | `analysis` — grouped descriptive stats, OAT sensitivity, SVG scatter |
+| Writing & QA | [Research Check](skills/research-check/SKILL.md) | `check` for value and unit checks, `audit` for linked files, context, origin, repeats and change impact |
+| Writing & QA | [Research Review](skills/research-review/SKILL.md) | `review` — question–method–evidence–validation map |
+| Writing & QA | [Research Revision](skills/research-revision/SKILL.md) | `revision` — protected elements; optional read-only Word/PowerPoint snapshots |
+| Reproducibility | [Research Reproduce](skills/research-reproduce/SKILL.md) | `reproduce` — explicit run manifest and SHA-256 drift detection |
+
+**Two ways to use it:** natural-language workflow skills in Codex, or deterministic local commands without an AI model. Each skill includes its own independent helper. An ordinary task only loads the relevant skill, not the entire toolbox.
+
 ## Install Codex skills
 
-The audit ships inside `research-check`. There are still 13 skills. To try only this version in a fresh directory, use `./install.ps1 -Destination ./preview-skills -Skills research-check` or `sh install.sh ./preview-skills research-check`. If you already have a copy, compare the directories and preserve local edits before changing your setup. You can also run the CLI directly without installing.
+Copy the complete directories in `skills/` into your actual Codex skills folder (`$CODEX_HOME/skills` or `~/.codex/skills`). The installers preflight selected skills and refuse existing targets.
 
-
-Copy each complete directory inside `skills/` to your actual Codex skills folder (`$CODEX_HOME/skills`, or `~/.codex/skills`). The installers preflight every selected skill and refuse existing targets rather than overwriting your work.
-
-| Platform | New installation |
+| Platform | First installation |
 |---|---|
 | Windows PowerShell | `.\install.ps1` |
 | macOS/Linux | `sh install.sh` |
 
-For existing v0.1 ResearchForge users, safely add the four v0.2 skills to your current installation:
+To preview only Research Mode in a **new** directory:
 
 ```powershell
-.\install.ps1 -Destination 'D:\my-codex-home\skills' -Skills research-literature,research-data,research-analysis,research-reproduce
+.\install.ps1 -Destination ./preview-skills -Skills research-mode
 ```
 
 ```sh
-sh install.sh /path/to/codex/skills research-literature research-data research-analysis research-reproduce
+sh install.sh ./preview-skills research-mode
 ```
 
-For existing **v0.2** users, install only the three new skills:
-
-~~~powershell
-.\install.ps1 -Destination 'D:\my-codex-home\skills' -Skills research-mode,research-design,research-write
-~~~
-
-~~~sh
-sh install.sh /path/to/codex/skills research-mode research-design research-write
-~~~
-
-Use the discovery directory documented by any other compatible Agent Skills client. No client configuration is automatically changed. Reopen a conversation if new skills are not listed. Natural language may trigger discovery; explicit invocation is more predictable.
+Existing users should compare old and new skill directories and preserve their local changes before updating. You can pass your actual skill directory and selected skill names to either installer. Use other compatible clients' documented skill discovery locations; configuration is not changed automatically. Reopen the conversation if a skill is missing. Explicit invocation is more predictable than automatic discovery.
 
 ### Natural-language examples
 
@@ -151,7 +158,7 @@ Complementary: [Evidence Loop for Codex](https://github.com/AxiomVanguard/eviden
 npm test
 ```
 
-The suite includes the original, toolbox, Research Mode, linked-audit, merge and Doctor regression groups. Run the optional document tests separately with Python 3.10+. The Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
+v0.6.0: **80 Node.js regression groups + 7 optional Python document-test groups; 12 separately planted fault cases detected.** The [release CI](https://github.com/AxiomVanguard/ResearchForge/actions/runs/52436089535) passed on Windows and Linux. These are deterministic synthetic tests, not a benchmark of AI speed or research correctness. The suite includes the original, toolbox, Research Mode, linked-audit, merge and Doctor regression groups. Run the optional document tests separately with Python 3.10+. The Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
 
 **Scope:** local reference search is not internet-wide literature search; the skill can use scholarly search tools available to the agent. A DOI format check is not registry verification. Descriptive statistics and one-at-a-time sensitivity do not establish causation, inference, or scientific validity. Hash verification does not prove that a command ran. Model behavior and time savings are not yet benchmarked.
 
