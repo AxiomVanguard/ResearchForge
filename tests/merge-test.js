@@ -42,5 +42,49 @@ try{
     w('contract.json',{before:[a,b],after:[{...a,value:'new'},b],allowedPages,protectedIds:[a.id]});assert(invoke(1,'revision',f('contract.json')).violations.length);
     w('contract.json',{before:[a,b],after:[a,{...b,page:'slide1',value:'bad'}],allowedPages});assert(invoke(1,'revision',f('contract.json')).violations.length);
   });
+  test('repeat handoff checks, decision-only change and missing evidence',()=>{
+    const files=['decision.txt','result.txt'];
+    w('files.json',files);
+    fs.writeFileSync(f('decision.txt'),'Compare A and B at 20 C');
+    fs.writeFileSync(f('result.txt'),'A 14 ms, B 16 ms');
+    const capture=()=>invoke(0,'context','snapshot',root,f('files.json'));
+    const baseline=capture();
+    w('saved.json',baseline);
+    const compare=()=>{
+      w('candidate.json',capture());
+      return invoke(0,'context','diff',f('saved.json'),f('candidate.json'));
+    };
+    const before=files.map(n=>fs.statSync(f(n)).mtimeMs);
+    for(let i=0;i<2;i++){
+      assert.deepStrictEqual(compare(),{added:[],removed:[],changed:[],unchanged:files,missing:[]});
+    }
+    assert.deepStrictEqual(files.map(n=>fs.statSync(f(n)).mtimeMs),before);
+    fs.writeFileSync(f('decision.txt'),'Restrict the report to A at 20 C');
+    const change=compare();
+    assert.deepStrictEqual(change.changed,['decision.txt']);
+    assert.deepStrictEqual(change.unchanged,['result.txt']);
+    const reviewed=capture();
+    w('saved.json',reviewed);
+    assert.deepStrictEqual(compare().changed,[]);
+    fs.unlinkSync(f('result.txt'));
+    assert.deepStrictEqual(compare().missing,['result.txt']);
+    assert.deepStrictEqual(JSON.parse(fs.readFileSync(f('saved.json'),'utf8')),reviewed);
+  });
+  test('note-only edit must be used and preserve same-slide manual text',()=>{
+    const note={id:'slide3#note',kind:'text',value:'Trial A'};
+    const body={id:'slide3#body',kind:'text',value:'Trial A at 20 C'};
+    const allowed=[{id:note.id,operation:'change',reason:'Expand the note only'}];
+    function check(after,code){
+      w('notes.json',{before:[note,body],after,allowed,protectedIds:[body.id]});
+      return invoke(code,'revision',f('notes.json'));
+    }
+    const revised={...note,value:'Trial A took 14 ms at 20 C.'};
+    assert.deepStrictEqual(check([note,body],0).unusedPermissions,[note.id]);
+    const result=check([revised,body],0);
+    assert.deepStrictEqual(result.unusedPermissions,[]);
+    assert.deepStrictEqual(result.changes.map(x=>x.id),[note.id]);
+    assert.deepStrictEqual(check([revised,{...body,value:'Trial A'}],1).violations.map(x=>x.id),[body.id]);
+    assert.strictEqual(check([revised],1).violations[0].operation,'remove');
+  });
   console.log(count+' merge groups passed');
 }finally{for(const n of fs.readdirSync(root))fs.unlinkSync(f(n));fs.rmdirSync(root);}

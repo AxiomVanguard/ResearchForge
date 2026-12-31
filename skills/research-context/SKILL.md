@@ -1,17 +1,17 @@
 ---
 name: research-context
-description: Resume or hand off a research project across sessions or agents using the latest decisions, source artifacts, and an incremental file inventory; use for research progress recovery, context compaction, and handoff, not initial literature searches. Chinese triggers include 研究接续、交接、影响范围、文件版本。
+description: Resume, archive or hand off research across sessions and agents using current decisions, artifacts and an incremental file inventory. 研究接续、归档、跨端交接、影响范围、文件版本。Answer simple path queries directly.
 ---
 # Research Context
 
-Recover the current research state from evidence, not from the most recent conversation alone. The deliverable is a small, reusable handoff and an explicit next action.
+Answer a status question from current evidence. Prepare a handoff for an archive request, a transfer or a material change.
 
-1. Establish the requested project scope and authoritative sources (latest user decisions, active manuscript, results, experiments, repository). Read the existing handoff/index first if available. Do not sweep unrelated directories, chat logs, credentials, or unpublished material.
+1. Start with the project’s short current record and open only relevant active originals. Consult a specific historical entry only for a requested retrospective or a gap that current sources cannot resolve. Keep unrelated projects, credentials and raw chats out of scope.
 2. Identify what changed since the last handoff. When the selection of approved files is stable, use [inventory guidance](references/inventory.md) and the read-only helper to compare content hashes. Read changed/new material and the relevant linked evidence; unchanged hashes allow reuse of previous verified summaries, not a presumption that scientific claims are true. A missing source invalidates checks that depend on it.
-3. Resolve competing versions using explicit user decisions and version evidence, not modification time alone. Separate **active**, **superseded**, **candidate**, and **unknown**; require an explicit reason and source for supersession. Do not delete, move, or overwrite source artifacts.
-4. Capture a compact handoff using [the handoff template](references/handoff.md). Retain persistent constraints, evidence locations, unresolved questions, next action and acceptance criterion. Put detailed results in referenced files; avoid copying entire conversations. Record observed versus inferred facts separately.
+3. Resolve versions using explicit decisions and the latest user edits, including deletions and comments. Timestamps alone cannot decide. Separate active facts from candidates and open choices. Keep superseded decisions in a separate history index with replacement, reason, date and source. Do not move, overwrite or delete originals.
+4. For a handoff, adapt the [handoff template](references/handoff.md). At a milestone or before interruption, record the current objective, constraints, original and working versions, checks actually run with locators, open questions and the next file or command with its success criterion. Distinguish observations from inferences.
 5. To resume, verify the active baseline and open decisions, then continue the requested action. Do not revive abandoned directions or silently reinterpret a correction as a separate task. If evidence conflicts, resolve it or flag the exact unresolved conflict before dependent work.
-6. Store the handoff only in an authorized local/project location. Treat content as potentially confidential; do not publish it, append raw chat history, or automate monitoring by default. Update the existing handoff after meaningful changes rather than creating redundant summaries.
+6. Archive only in an authorized location. Compare inputs, decisions, checks and pending work before writing. If the record exists and nothing changed, leave files, timestamps and logs untouched. Otherwise back up affected records and update only changed entries and dependent links or mirrors. Keep private material local. Do not automate monitoring.
 
 Use an existing task tracker if one is already authoritative. Evidence Loop, if installed, handles execution/acceptance loops; this skill handles continuity and inputs.
-Use capture-graph ROOT GRAPH then impact ROOT GRAPH BASELINE with a declared graph of file and document locations. Review affected nodes before running any commands. See [directed impact](references/graph.md).
+For a declared graph, use `capture-graph ROOT GRAPH` for the initial reviewed baseline. On resume run `impact ROOT GRAPH BASELINE` against the saved baseline before replacing it. Review affected locations and any additions outside the graph. See [directed impact](references/graph.md).

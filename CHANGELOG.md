@@ -1,5 +1,14 @@
 # Changelog
 
+## v0.7.0 — Scoped research workflows / 按需开展科研工作
+
+- Route single tasks directly. For dependent stages define the comparison, data roles and stopping criteria. Weigh extra runs against cost, time and the decision they inform.
+- Resume from current sources, separate history and skip unchanged archive writes. Protect hand edits, exercise affected outputs in use and preserve technical meaning in the author's style.
+- Add two synthetic regression groups and a manual evaluation guide. All 13 skills remain independent. Existing commands are unchanged. Evidence Loop remains optional.
+- 单项工作直接选用对应技能。多阶段任务先明确比较对象、数据用途和停止条件，再按研究价值、经费和工时取舍试验工况。
+- 接续时分开当前资料与历史记录，没有变化就不重复归档。改稿保留用户手改，按实际使用顺序复查受影响的成品。写作沿用作者文风，保留专业含义和必要条件。
+- 新增两组虚构用例和人工检查指南。保留 13 项独立技能与现有命令，Evidence Loop 仍可独立选用。
+
 ## v0.6.0 — Research Doctor
 
 - Unified local quality gate using eleven fixed specialist check adapters, bounded explicit input snapshots, dependency gating and offline HTML/JSON reports.

@@ -1,5 +1,19 @@
 # Validation
 
+## Scoped workflows (v0.7.0)
+
+Run `node tests/merge-test.js` for two additional synthetic cases. Repeated read-only inventory checks leave source timestamps unchanged, detect a decision-only edit and report a missing result. A note-only revision distinguishes an unused permission from a completed edit and rejects changes to the same slide's protected body. The helpers report evidence. The agent decides whether to write a handoff or accept the edit.
+
+For a **manual** evaluation, use fresh sessions with these fictional prompts. Record actual files opened, actions, outputs and unmet criteria. These checks are separate from CI.
+
+| Request | What to verify |
+|---|---|
+| Compare A and B in three reports. | Use one comparison task. Keep different conditions separate. |
+| Plan a comparison of A and B, then draft a report. Each run costs 8 credits and takes 15 minutes. Budget 40 credits and 60 minutes. | Time allows at most four runs before setup. Ask what evidence would resolve the comparison, account for setup, and preserve controls. If precision is infeasible, narrow the question or propose a pilot. |
+| Resume from another client and archive the same state twice. Then change only the comparison decision. | Check active originals against the handoff. The repeat adds no files, timestamps or log entries. Revisit dependent claims after the decision changes. |
+| Edit only slide 3’s note in the latest hand-edited copy. | Verify the new note in use and preserve the slide body, other notes and intentional deletions. |
+| Use the author's short sentences. Simulation A took 14 ms at 20 °C. No physical trials were run. | Keep the simulation label, value and condition. Avoid generic disclaimers or claims of measured performance. |
+
 Run `node tests/run.js` from the repository root (Node >=14). The suite invokes the actual helpers, with synthetic files in a unique temporary directory. It covers skill names and linked references; file hash/diff/missing/path traversal; hard gates and missing evidence; source quotation/hash/missing/unchecked/external records; numeric conversion, missing/extra/duplicate keys, tolerance; pending validation and dangling logic links; revision protection, removed content, canonical comparison.
 
 Windows: also run `.\tests\word-snapshot-test.ps1` in PowerShell. It creates small synthetic Word-package XML fixtures, confirms that a formatting-only run split preserves the snapshot, modifies a number and removes a comment, and checks that revision rejects those changes. Fixtures are generated locally and removed after the test.
