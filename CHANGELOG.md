@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased
+## v0.7.1 — Natural scientific writing / 自然科研写作
 
 - Strengthen Research Write: lead with findings and actual work, use complete natural Chinese prose, retain consequential limitations and negative findings, and review the final in-scope text before delivery. Apply the same prose checks to scoped wording revisions. Add fictional manual evaluation cases.
 - 强化 Research Write：围绕实际研究工作与发现组织正文，采用自然、完整的中文表达，保留必要的科研边界与负向结果，交付前逐项检查本次修改范围内的文字。局部文字改稿沿用相同的检查要求。补充虚构的人工验收用例。

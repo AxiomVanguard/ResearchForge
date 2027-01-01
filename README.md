@@ -22,7 +22,7 @@
 
 **Choose the scope first.** To compare a result across several reports, use `research-check` directly. To edit one speaker note, use `research-revision` on the latest copy and verify the note in presenter view. Use `research-mode` for dependent stages, such as designing a comparison and writing up the results. Define the baseline, purpose of each dataset and stopping criteria before collecting more data.
 
-In v0.7.0, design guidance weighs added conditions against cost and time. Writing follows the author's style while preserving technical meaning and uncertainty. For handoffs, review current sources first and leave unchanged records alone. See the [synthetic cases and manual checks](tests/README.md#scoped-workflows-v070).
+In v0.7.0, design guidance weighs added conditions against cost and time. Writing follows the author's style while preserving technical meaning and uncertainty. v0.7.1 adds explicit guidance for contribution-led writing, natural Chinese prose and final text review in writing and scoped revisions. For handoffs, review current sources first and leave unchanged records alone. See the [synthetic cases and manual checks](tests/README.md#scoped-workflows-v070).
 
 **Try it without installing any skills.** Download the [latest release](https://github.com/AxiomVanguard/ResearchForge/releases/latest) or clone the repository, and run with Node.js 14+:
 
@@ -164,7 +164,7 @@ Complementary: [Evidence Loop for Codex](https://github.com/AxiomVanguard/eviden
 npm test
 ```
 
-v0.7.0 includes **82 Node.js regression groups, 7 optional Python document-test groups and 12 separately seeded fault cases**. These are deterministic synthetic tests, not a benchmark of AI speed or research correctness. The suite includes the original, toolbox, Research Mode, linked-audit, merge and Doctor regression groups. Run the optional document tests separately with Python 3.10+. The Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
+v0.7.1 includes **82 Node.js regression groups, 7 optional Python document-test groups and 12 separately seeded fault cases**. These are deterministic synthetic tests, not a benchmark of AI speed or research correctness. The suite includes the original, toolbox, Research Mode, linked-audit, merge and Doctor regression groups. Run the optional document tests separately with Python 3.10+. The Research Mode tests exercise every route, checkpoint identity, evidence gates, dependency invalidation, design coverage and writing packet. The 18-step toolbox demo and separate 13-step interrupted-work demo run in CI. CI runs the suite on Linux and Windows; Windows also exercises the optional PowerShell DOCX snapshot. See [tests](tests/README.md).
 
 **Scope:** local reference search is not internet-wide literature search; the skill can use scholarly search tools available to the agent. A DOI format check is not registry verification. Descriptive statistics and one-at-a-time sensitivity do not establish causation, inference, or scientific validity. Hash verification does not prove that a command ran. Model behavior and time savings are not yet benchmarked.
 
