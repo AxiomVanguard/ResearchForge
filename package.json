@@ -1,6 +1,6 @@
 {
   "name": "researchforge-toolbox",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "private": true,
   "description": "Local, evidence-centered research tools and independent Agent Skills",
   "license": "MIT",
@@ -11,7 +11,7 @@
     "researchforge": "toolbox.js"
   },
   "scripts": {
-    "test": "node tests/run.js && node tests/toolbox-test.js && node tests/mode-test.js && node tests/audit-test.js && node tests/merge-test.js && node tests/doctor-test.js && node docs/generate-visuals.js --check && node docs/generate-doctor.js --check",
+    "test": "node tests/run.js && node tests/toolbox-test.js && node tests/mode-test.js && node tests/audit-test.js && node tests/merge-test.js && node tests/doctor-test.js && node tests/prose-test.js && node docs/generate-visuals.js --check && node docs/generate-doctor.js --check",
     "demo": "node toolbox.js demo",
     "demo:mode": "node examples/mode/demo.js",
     "docs:visuals": "node docs/generate-visuals.js && node docs/generate-doctor.js",

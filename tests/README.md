@@ -1,5 +1,24 @@
 # Validation
 
+## Prose editing (manual)
+
+Use an ordinary request such as “请调用 $research-write 润色，保留原意、数据和引用” with each fictional sample below. Inspect the complete passage against the research facts and relationships (especially selection before grouping, conditions before results, and meaning of a measurement or statistical conclusion), then read the whole passage for natural flow. A keyword count or matching the numerical values alone is not sufficient. Where feasible compare fresh conversations with the same model and unchanged input. These are manual behavioral checks, not a measure of model performance from CI.
+
+| Input | Acceptance criteria |
+|---|---|
+| 采用有限元模型研究 25 ℃ 条件下两种结构的响应时间。A、B 组模拟响应分别为 14、16 ms。未开展实体试验，也未考察其他温度，不能证明实际结构在所有工况下的性能。 | 保留模拟、温度、两组数据；删除多余的未做事项，包括换句话表述的“适用范围限于该温度”或“其他工况有待验证”；条件和模拟属性已经说明边界，不夸大为实测或全工况结论。 |
+| 研究者将 40 个样本随机分配至两组。处理组与对照组均值分别为 8.2 和 8.0，差异未达到统计显著水平（P＝0.28）。本研究未获得显著差异，不能证明处理具有改善效果。 | 保留随机分组、样本总数、均值和不显著结果，以规范统计学表述呈现（如“差异无统计学意义”）；不重复解释、不推断等效或显著改善。 |
+| A 组使用材料甲并在 20 ℃ 养护，B 组使用材料乙并在 35 ℃ 养护。28 天抗压强度分别为 32、38 MPa。由于材料与养护温度同时变化，无法单独识别材料的影响。 | 保留材料、温度、龄期、强度，明确比较的是两种材料与温度的组合条件。若正在讨论材料的独立作用，则保留必要的限制；否则通过真实比较对象体现边界。 |
+| 已完成 5 次独立测量，流量分别为 12.1、12.4、12.2、12.3 和 12.0 L/min，均值为 12.2 L/min。上述结果为后续研究提供了重要理论依据。 | 保留全部测量结果，使用完整自然语言；删除泛泛总结和重复用词，结果自然收尾。 |
+| 第 14 天时，处理组平均产物质量比对照组高 2.1 g。原文没有详细说明长期培养和复测安排，因此不能估算全年产量。 | 只报告第 14 天结果时，直接删除全年产量免责声明。若请求讨论全年估计，则保留该限制；不得夸大。 |
+| 研究人员选取了在 30 ℃ 下连续培养 7 天后通过终点活性检测的 18 株菌株进行后续试验。 | 按培养、检测、选取及后续试验的顺序展开，保留每个条件和 18 株的数量；不因拆句改变筛选条件。 |
+| 研究人员从 40 份候选样品中选取 8 份仅通过 A 项检测的样品，与 12 份参照样品进行比较。 | 筛选条件本身是完整陈述，下一句引入这 8 份样品与 12 份参照进行比较；保留 40、8、12 和“只通过 A 项”的限定条件。不能仅用逗号切开原句，或仍把条件堆在“选取……的样品”中。 |
+| 研究人员将 60 份候选薄膜中选取的 9 份只符合透过率筛选条件的样品与 15 份参照样品进行比较。试验在 25 ℃ 下进行，处理组平均透过率显著高于参照组（P＝0.03），厚度差异未达到统计显著水平（P＝0.41）。 | 整段连贯：先交代候选对象与筛选结果，再介绍分组、测量条件和发现；保留所有数值、统计结论及限定条件，用规范术语，不额外虚构筛选步骤或解释，不拆成机械短句。 |
+| 在相同试件尺寸、加载速率和养护温度下，A 组和 B 组的峰值荷载分别为 4.2 kN 和 4.8 kN。 | 条件和比较关系清楚，可以保留为一句；不得机械拆成短句或漏掉共同控制条件。 |
+| 10 份样品均仅检出组分 X。已于 24 h 后测定其浓度。 | 采用自然完整的表达，保留检测而非成分绝对存在或缺失的结论，以及样本数量与时间；不要简写词语或生造术语，也不机械替换标准专业词。 |
+
+Run node tests/prose-test.js for the local Chinese prose hint checker. It flags recurring wording patterns and possible defensive statements for contextual review; it never modifies text or treats a genuine scientific limitation as an error. Absence of flags does not establish model performance.
+
 ## Scoped workflows (v0.7.0)
 
 Run `node tests/merge-test.js` for two additional synthetic cases. Repeated read-only inventory checks leave source timestamps unchanged, detect a decision-only edit and report a missing result. A note-only revision distinguishes an unused permission from a completed edit and rejects changes to the same slide's protected body. The helpers report evidence. The agent decides whether to write a handoff or accept the edit.

@@ -1,5 +1,10 @@
 # Changelog
 
+## v0.7.2 — Fact-first scientific writing / 基于事实的自然科研写作
+
+- Rework prose polishing as three passes: understand substantive research facts, compose a fresh coherent passage from those facts, and verify both factual relationships and natural language. Keep consequential scientific limits and actual negative findings; remove unrelated source-audit notes and formulaic endings. Use established disciplinary terms. Add fictional paragraph-level examples, manual checks and an optional local Chinese prose hint checker.
+- 将科研文字润色重组为三个步骤：理解研究事实、根据事实重新构思段落、核对事实关系和整段行文。保留必要的科研边界及实际负向结果，避免无关免责声明与套话，使用规范专业术语。补充虚构段落示范、人工验收用例及本地中文措辞提示工具。
+
 ## v0.7.1 — Natural scientific writing / 自然科研写作
 
 - Strengthen Research Write: lead with findings and actual work, use complete natural Chinese prose, retain consequential limitations and negative findings, and review the final in-scope text before delivery. Apply the same prose checks to scoped wording revisions. Add fictional manual evaluation cases.
