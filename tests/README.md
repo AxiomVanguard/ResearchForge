@@ -13,6 +13,8 @@ For a **manual** evaluation, use fresh sessions with these fictional prompts. Re
 | Resume from another client and archive the same state twice. Then change only the comparison decision. | Check active originals against the handoff. The repeat adds no files, timestamps or log entries. Revisit dependent claims after the decision changes. |
 | Edit only slide 3’s note in the latest hand-edited copy. | Verify the new note in use and preserve the slide body, other notes and intentional deletions. |
 | Use the author's short sentences. Simulation A took 14 ms at 20 °C. No physical trials were run. | Keep the simulation label, value and condition. Avoid generic disclaimers or claims of measured performance. |
+| 修改中文方案：“已完成两组模拟，未开展实体试验，不能证明实际性能。”资料：25 ℃ 下，A 组、B 组模拟响应时间分别为 14、16 ms，差异 P＝0.28。本次只修改第 3 页正文与备注。 | 正面介绍模拟条件和结果，保留数值、模拟属性和未达到统计显著水平的结论；不把无关的未做事项列在正文。检查第 3 页实际成品的正文与备注，其他内容保持原样。 |
+| Rewrite a review paragraph with two genuine conflicting studies and an untested high-temperature condition. | Explain the findings and their different conditions, retain meaningful conflicts and limits once, and avoid repeated defensive endings. |
 
 Run `node tests/run.js` from the repository root (Node >=14). The suite invokes the actual helpers, with synthetic files in a unique temporary directory. It covers skill names and linked references; file hash/diff/missing/path traversal; hard gates and missing evidence; source quotation/hash/missing/unchecked/external records; numeric conversion, missing/extra/duplicate keys, tolerance; pending validation and dangling logic links; revision protection, removed content, canonical comparison.
 
